@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RSD2 Admin Portal &amp; Dashboard | R2v3 Certified Drive Erasure</title>
+  <title>RSD2 Admin Portal &amp; Dashboard | RSD2 Certified Drive Erasure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
@@ -1816,7 +1816,7 @@
           <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
           </svg>
-          R2v3 ADMIN PORTAL
+          RSD2 ADMIN PORTAL
         </span>
       </div>
 
@@ -1938,7 +1938,7 @@
               <span class="profile-avatar">AR</span>
               <span class="profile-meta">
                 <span class="profile-name">Alex Rivera</span>
-                <span class="profile-role">R2v3 Ops Manager</span>
+                <span class="profile-role">RSD2 Ops Manager</span>
               </span>
             </button>
 
@@ -2037,7 +2037,7 @@
                 <h2 class="panel-title">7-Step Intake-to-Payout Pipeline</h2>
                 <p class="panel-subtitle">Synchronized with the RSD2 Landing Page &amp; Customer Portal (BATCH-2026-041 currently at Step 6)</p>
               </div>
-              <span class="badge badge-lime">R2v3 Audited Chain of Custody</span>
+              <span class="badge badge-lime">RSD2 Audited Chain of Custody</span>
             </div>
             <div class="pipeline-wrap">
               <div id="pipelineStepsGrid" class="pipeline-steps"></div>
@@ -2439,7 +2439,7 @@
       <div class="modal-head">
         <div>
           <h3 id="certModalTitle" class="modal-head-title">Customer Portal Proof Certificate</h3>
-          <p class="modal-head-sub">Exact R2v3 / NIST SP 800-88 / IEEE 2883 serialized report visible to the customer</p>
+          <p class="modal-head-sub">Exact RSD2 / NIST SP 800-88 / IEEE 2883 serialized report visible to the customer</p>
         </div>
         <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('certModal')">
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
@@ -3402,9 +3402,9 @@
           '</div>' +
           '<div class="cert-badges-row">' +
             '<div class="cert-badge-item">' +
-              '<img src="https://rsd2.com/build/assets/isor2v30-Dml1lLkl.webp" alt="R2v3 Certified" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'inline-block\';" />' +
-              '<span class="cert-badge-fallback">R2v3 Certified</span>' +
-              '<span>R2v3 Certified</span>' +
+              '<img src="https://rsd2.com/build/assets/isoRSD20-Dml1lLkl.webp" alt="RSD2 Certified" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'inline-block\';" />' +
+              '<span class="cert-badge-fallback">RSD2 Certified</span>' +
+              '<span>RSD2 Certified</span>' +
             '</div>' +
             '<div class="cert-badge-item">' +
               '<img src="https://rsd2.com/build/assets/nistsp80088certified-BJJ27kbE.webp" alt="NIST SP 800-88" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'inline-block\';" />' +
@@ -3473,7 +3473,7 @@
           timestamp: '2026-11-25 03:45 UTC',
           certId: (grade === 'Failed' ? 'HOLD-R2-2026-' : 'CERT-R2-2026-') + Math.floor(88500 + Math.random() * 400),
           payout: grade === 'Failed' ? 0 : (parseFloat(getValue('sfPayout')) || 0),
-          notes: getValue('sfNotes') || 'Verified at R2v3 facility',
+          notes: getValue('sfNotes') || 'Verified at RSD2 facility',
           failedDecision: grade === 'Failed' ? 'Awaiting Customer Decision' : null
         };
 
@@ -3638,7 +3638,7 @@
             '</table>' +
           '</div>' +
           '<div class="cert-badges-row">' +
-            '<div class="cert-badge-item"><img src="https://rsd2.com/build/assets/isor2v30-Dml1lLkl.webp" alt="R2v3 Certified" onerror="this.style.display=\'none\';" /><span>R2v3 Certified</span></div>' +
+            '<div class="cert-badge-item"><img src="https://rsd2.com/build/assets/isoRSD20-Dml1lLkl.webp" alt="RSD2 Certified" onerror="this.style.display=\'none\';" /><span>RSD2 Certified</span></div>' +
             '<div class="cert-badge-item"><img src="https://rsd2.com/build/assets/nistsp80088certified-BJJ27kbE.webp" alt="NIST SP 800-88" onerror="this.style.display=\'none\';" /><span>NIST SP 800-88</span></div>' +
             '<div class="cert-badge-item"><img src="https://rsd2.com/build/assets/ieee2883certified-DCc-ID8n.webp" alt="IEEE 2883" onerror="this.style.display=\'none\';" /><span>IEEE 2883</span></div>' +
           '</div>';
@@ -3675,7 +3675,7 @@
               '<td>' +
                 '<select class="inline-select" onchange="updateFailedDisposition(\'' + escapeJs(s.serial) + '\', this.value)">' +
                   '<option value="Awaiting Customer Decision" ' + (dec === 'Awaiting Customer Decision' ? 'selected' : '') + '>Awaiting Customer Decision</option>' +
-                  '<option value="R2v3 Certified Shredding (Free + Cert)" ' + (dec === 'R2v3 Certified Shredding (Free + Cert)' ? 'selected' : '') + '>R2v3 Certified Shredding (Free + Cert)</option>' +
+                  '<option value="RSD2 Certified Shredding (Free + Cert)" ' + (dec === 'RSD2 Certified Shredding (Free + Cert)' ? 'selected' : '') + '>RSD2 Certified Shredding (Free + Cert)</option>' +
                   '<option value="Return Drive to Customer" ' + (dec === 'Return Drive to Customer' ? 'selected' : '') + '>Return Drive to Customer</option>' +
                 '</select>' +
               '</td>' +
@@ -3692,9 +3692,9 @@
         if (decision === 'Return Drive to Customer') {
           rec.erasureStatus = 'Scheduled for Customer Return';
           rec.erasureMethod = 'Customer Return Authorized';
-        } else if (decision === 'R2v3 Certified Shredding (Free + Cert)') {
-          rec.erasureStatus = 'Queued for R2v3 Shredding';
-          rec.erasureMethod = 'R2v3 Physical Destruction Authorized';
+        } else if (decision === 'RSD2 Certified Shredding (Free + Cert)') {
+          rec.erasureStatus = 'Queued for RSD2 Shredding';
+          rec.erasureMethod = 'RSD2 Physical Destruction Authorized';
         } else {
           rec.erasureStatus = 'Failed — Awaiting Decision';
           rec.erasureMethod = 'Physical Destruction Pending';
