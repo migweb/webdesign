@@ -1,0 +1,3942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSD2 Admin Portal &amp; Dashboard | R2v3 Certified Drive Erasure</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================
+       1. RSD2 BRAND DESIGN TOKENS & GLOBAL RESET
+    ========================================================= */
+    :root {
+      --rsd-navy: #081633;
+      --rsd-navy-deep: #050E22;
+      --rsd-blue: #0066B2;
+      --rsd-blue-hover: #005291;
+      --rsd-blue-soft: #E0F2FE;
+      --rsd-cyan: #00C2FF;
+      --rsd-lime: #8CC63F;
+      --rsd-lime-hover: #7AB332;
+      --rsd-green: #65A30D;
+      --rsd-green-hover: #4D7C0F;
+      --rsd-bg: #F4F7FA;
+      --rsd-white: #FFFFFF;
+      --rsd-border: #E2E8F0;
+      --rsd-text: #081633;
+      --rsd-muted: #475569;
+      --grade-a-text: #16A34A;
+      --grade-a-bg: #DCFCE7;
+      --grade-b-text: #D97706;
+      --grade-b-bg: #FEF3C7;
+      --fail-text: #DC2626;
+      --fail-bg: #FEE2E2;
+      --sidebar-width: 268px;
+      --font-main: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font-main);
+      background-color: var(--rsd-bg);
+      color: var(--rsd-text);
+      line-height: 1.5;
+      min-height: 100vh;
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea, table {
+      font-family: var(--font-main);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =========================================================
+       2. STAGE 1: CLEAN, MINIMALIST ADMIN LOGIN SCREEN
+    ========================================================= */
+    .login-screen {
+      position: relative;
+      min-height: 100vh;
+      width: 100%;
+      background: radial-gradient(circle at 80% 18%, #102B63 0%, #081633 56%, #040B1B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+      overflow: hidden;
+    }
+
+    .login-pcb-tl {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 520px;
+      max-width: 72vw;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .login-pcb-br {
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 540px;
+      max-width: 75vw;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    .login-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 440px;
+      background: var(--rsd-white);
+      border-radius: 18px;
+      padding: 34px 32px 30px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(0, 194, 255, 0.22);
+    }
+
+    .login-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--rsd-border);
+    }
+
+    .brand-logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-wordmark {
+      font-weight: 900;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-wordmark .r-blue { color: var(--rsd-blue); }
+    .brand-wordmark .sd2-lime { color: var(--rsd-lime); }
+
+    .portal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #F3FAE8;
+      color: var(--rsd-green);
+      border: 1px solid rgba(140, 198, 63, 0.48);
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .portal-pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--rsd-lime);
+    }
+
+    .login-title {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--rsd-navy);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: var(--rsd-muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+    }
+
+    .login-error {
+      display: none;
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      border: 1px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .login-error.show {
+      display: block;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--rsd-navy);
+      margin-bottom: 6px;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      border: 1.5px solid var(--rsd-border);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 14px;
+      color: var(--rsd-text);
+      background: var(--rsd-white);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--rsd-blue);
+      box-shadow: 0 0 0 3px rgba(0, 102, 178, 0.14);
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .field-input {
+      padding-right: 44px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      top: 50%;
+      right: 9px;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--rsd-muted);
+      cursor: pointer;
+      padding: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+    }
+
+    .password-toggle:hover {
+      color: var(--rsd-blue);
+      background: var(--rsd-bg);
+    }
+
+    .login-options-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 22px;
+      font-size: 13px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--rsd-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--rsd-blue);
+      cursor: pointer;
+    }
+
+    .forgot-link {
+      background: none;
+      border: none;
+      color: var(--rsd-blue);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .forgot-link:hover {
+      color: var(--rsd-navy);
+      text-decoration: underline;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(180deg, #0B78CA 0%, #0066B2 100%);
+      color: var(--rsd-white);
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 102, 178, 0.25);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(180deg, #0E83DB 0%, #005291 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 102, 178, 0.34);
+    }
+
+    .btn-lime {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--rsd-lime);
+      color: var(--rsd-navy);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-lime:hover {
+      background: var(--rsd-lime-hover);
+      color: var(--rsd-white);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--rsd-white);
+      color: var(--rsd-text);
+      border: 1.5px solid var(--rsd-border);
+      border-radius: 9px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--rsd-blue);
+      color: var(--rsd-blue);
+      background: #F8FBFF;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-login-full {
+      width: 100%;
+      min-height: 46px;
+      font-size: 15px;
+      border-radius: 11px;
+    }
+
+    /* =========================================================
+       3. STAGE 2: SIDEBAR ADMIN DASHBOARD SHELL
+    ========================================================= */
+    .dashboard-shell {
+      display: none;
+      min-height: 100vh;
+      width: 100%;
+      background: var(--rsd-bg);
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--rsd-navy);
+      color: var(--rsd-white);
+      display: flex;
+      flex-direction: column;
+      z-index: 60;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-header {
+      padding: 18px 18px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-logo-pill {
+      background: var(--rsd-white);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .sidebar-logo-pill .brand-logo-img {
+      height: 30px;
+    }
+
+    .sidebar-close-mobile {
+      display: none;
+      background: var(--rsd-bg);
+      border: none;
+      color: var(--rsd-navy);
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sidebar-portal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--rsd-lime);
+      background: rgba(140, 198, 63, 0.14);
+      border: 1px solid rgba(140, 198, 63, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      padding: 14px 12px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-section-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(203, 213, 225, 0.55);
+      padding: 8px 12px 4px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: transparent;
+      border: none;
+      color: #CBD5E1;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .nav-item-left span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-item svg {
+      flex-shrink: 0;
+      opacity: 0.85;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--rsd-white);
+    }
+
+    .nav-item.active {
+      background: var(--rsd-blue);
+      color: var(--rsd-white);
+      box-shadow: 0 4px 14px rgba(0, 102, 178, 0.38);
+    }
+
+    .nav-item.active svg {
+      opacity: 1;
+    }
+
+    .nav-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .nav-badge-lime {
+      background: var(--rsd-lime);
+      color: var(--rsd-navy);
+    }
+
+    .nav-badge-red {
+      background: #EF4444;
+      color: var(--rsd-white);
+    }
+
+    .sidebar-footer {
+      padding: 14px 14px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sidebar-support {
+      font-size: 12px;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sidebar-support strong {
+      color: var(--rsd-lime);
+    }
+
+    .btn-signout {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #E2E8F0;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-signout:hover {
+      background: rgba(220, 38, 38, 0.22);
+      border-color: rgba(248, 113, 113, 0.5);
+      color: #FECACA;
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 14, 34, 0.6);
+      z-index: 50;
+      display: none;
+    }
+
+    .sidebar-overlay.open {
+      display: block;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Sticky Top Header Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--rsd-white);
+      border-bottom: 1px solid var(--rsd-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(8, 22, 51, 0.04);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .btn-hamburger {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rsd-border);
+      background: var(--rsd-white);
+      color: var(--rsd-navy);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .page-title-block {
+      min-width: 0;
+    }
+
+    .breadcrumb {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rsd-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .breadcrumb span.current {
+      color: var(--rsd-blue);
+    }
+
+    .topbar-title {
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--rsd-navy);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .global-search-form {
+      display: flex;
+      align-items: center;
+      background: var(--rsd-bg);
+      border: 1.5px solid var(--rsd-border);
+      border-radius: 999px;
+      padding: 3px 4px 3px 12px;
+      width: 265px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .global-search-form:focus-within {
+      background: var(--rsd-white);
+      border-color: var(--rsd-blue);
+      box-shadow: 0 0 0 3px rgba(0, 102, 178, 0.12);
+    }
+
+    .global-search-input {
+      border: none;
+      background: transparent;
+      font-size: 12.5px;
+      color: var(--rsd-text);
+      width: 100%;
+      outline: none;
+    }
+
+    .global-search-btn {
+      background: var(--rsd-blue);
+      color: var(--rsd-white);
+      border: none;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .global-search-btn:hover {
+      background: var(--rsd-blue-hover);
+    }
+
+    .profile-pill-wrap {
+      position: relative;
+    }
+
+    .profile-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--rsd-bg);
+      border: 1px solid var(--rsd-border);
+      border-radius: 999px;
+      padding: 4px 12px 4px 5px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+
+    .profile-pill:hover {
+      border-color: var(--rsd-blue);
+    }
+
+    .profile-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--rsd-navy);
+      color: var(--rsd-lime);
+      font-weight: 900;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      text-align: left;
+      line-height: 1.2;
+    }
+
+    .profile-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--rsd-navy);
+      display: block;
+    }
+
+    .profile-role {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--rsd-muted);
+      display: block;
+    }
+
+    .profile-dropdown {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 220px;
+      background: var(--rsd-white);
+      border: 1px solid var(--rsd-border);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(8, 22, 51, 0.14);
+      padding: 8px;
+      display: none;
+      z-index: 80;
+    }
+
+    .profile-dropdown.open {
+      display: block;
+    }
+
+    .profile-dd-info {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--rsd-border);
+      margin-bottom: 6px;
+      font-size: 12px;
+      color: var(--rsd-muted);
+    }
+
+    .profile-dd-info strong {
+      display: block;
+      color: var(--rsd-navy);
+      font-size: 13px;
+    }
+
+    .profile-dd-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      border: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fail-text);
+      cursor: pointer;
+    }
+
+    .profile-dd-btn:hover {
+      background: var(--fail-bg);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      padding: 24px;
+      flex: 1;
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /* =========================================================
+       4. KPI CARDS, 7-STEP PIPELINE & DATATABLES
+    ========================================================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .kpi-card {
+      background: var(--rsd-white);
+      border: 1px solid var(--rsd-border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(8, 22, 51, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--rsd-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.blue { background: var(--rsd-blue-soft); color: var(--rsd-blue); }
+    .kpi-icon.green { background: var(--grade-a-bg); color: var(--grade-a-text); }
+    .kpi-icon.red { background: var(--fail-bg); color: var(--fail-text); }
+    .kpi-icon.lime { background: #F3FAE8; color: var(--rsd-green); }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--rsd-navy);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-trend {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rsd-muted);
+    }
+
+    .kpi-trend.positive { color: var(--grade-a-text); }
+    .kpi-trend.alert { color: var(--fail-text); }
+
+    .panel-card {
+      background: var(--rsd-white);
+      border: 1px solid var(--rsd-border);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(8, 22, 51, 0.03);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--rsd-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--rsd-navy);
+    }
+
+    .panel-subtitle {
+      font-size: 12.5px;
+      color: var(--rsd-muted);
+      margin-top: 2px;
+    }
+
+    /* 7-Step Pipeline Bar */
+    .pipeline-wrap {
+      padding: 16px 20px 18px;
+      overflow-x: auto;
+    }
+
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(128px, 1fr));
+      gap: 10px;
+    }
+
+    .pipeline-step {
+      background: var(--rsd-bg);
+      border: 1px solid var(--rsd-border);
+      border-top: 3px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pipeline-step.completed {
+      background: #F7FCEB;
+      border-color: rgba(140, 198, 63, 0.4);
+      border-top-color: var(--rsd-lime);
+    }
+
+    .pipeline-step.active {
+      background: #EFF6FF;
+      border-color: #93C5FD;
+      border-top-color: var(--rsd-blue);
+    }
+
+    .pipeline-step-num {
+      font-size: 10.5px;
+      font-weight: 900;
+      color: var(--rsd-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .pipeline-step.completed .pipeline-step-num { color: var(--rsd-green); }
+    .pipeline-step.active .pipeline-step-num { color: var(--rsd-blue); }
+
+    .pipeline-step-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--rsd-navy);
+      line-height: 1.25;
+    }
+
+    .pipeline-step-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rsd-muted);
+      margin-top: 3px;
+    }
+
+    .pipeline-step.completed .pipeline-step-count { color: var(--rsd-green); }
+    .pipeline-step.active .pipeline-step-count { color: var(--rsd-blue); }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Toolbar */
+    .table-toolbar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--rsd-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FAFBFD;
+    }
+
+    .toolbar-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .toolbar-search {
+      width: 250px;
+      max-width: 100%;
+    }
+
+    .toolbar-select {
+      width: auto;
+      min-width: 150px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* DataTables */
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 840px;
+    }
+
+    .data-table.compact {
+      min-width: 560px;
+    }
+
+    .data-table thead th {
+      background: #F8FAFC;
+      color: var(--rsd-muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--rsd-border);
+      white-space: nowrap;
+    }
+
+    .data-table tbody td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--rsd-border);
+      vertical-align: middle;
+      color: var(--rsd-muted);
+    }
+
+    .data-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table tbody tr:hover {
+      background-color: #F8FBFF;
+    }
+
+    .mono-serial {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--rsd-blue);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .mono-serial:hover {
+      text-decoration: underline;
+      color: var(--rsd-navy);
+    }
+
+    .cell-primary {
+      font-weight: 800;
+      color: var(--rsd-navy);
+      display: block;
+    }
+
+    .cell-sub {
+      font-size: 12px;
+      color: var(--rsd-muted);
+      display: block;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .badge-grade-a { background: var(--grade-a-bg); color: var(--grade-a-text); }
+    .badge-grade-b { background: var(--grade-b-bg); color: var(--grade-b-text); }
+    .badge-failed { background: var(--fail-bg); color: var(--fail-text); }
+    .badge-info { background: var(--rsd-blue-soft); color: var(--rsd-blue); }
+    .badge-lime { background: #F3FAE8; color: var(--rsd-green); border: 1px solid rgba(140, 198, 63, 0.4); }
+
+    .drive-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .drive-chip {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #EFF6FF;
+      color: var(--rsd-blue);
+      border: 1px solid #BFDBFE;
+      white-space: nowrap;
+    }
+
+    .file-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--rsd-navy);
+      cursor: pointer;
+      max-width: 230px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .file-pill:hover {
+      border-color: var(--rsd-blue);
+      background: #EFF6FF;
+      color: var(--rsd-blue);
+    }
+
+    .file-pill-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .health-cell {
+      min-width: 145px;
+    }
+
+    .health-bar-track {
+      width: 100%;
+      height: 7px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .health-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .health-high { background: var(--grade-a-text); }
+    .health-mid { background: var(--grade-b-text); }
+    .health-low { background: var(--fail-text); }
+
+    .action-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .inline-select {
+      border: 1.5px solid var(--rsd-border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rsd-navy);
+      background: var(--rsd-white);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .inline-select:focus {
+      border-color: var(--rsd-blue);
+    }
+
+    .empty-state {
+      padding: 38px 20px;
+      text-align: center;
+      color: var(--rsd-muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* =========================================================
+       5. MODALS, FILE VIEWER & CERTIFICATES
+    ========================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 14, 34, 0.72);
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      background: var(--rsd-white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.42);
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-dialog.wide {
+      max-width: 840px;
+    }
+
+    .modal-head {
+      background: linear-gradient(90deg, var(--rsd-navy) 0%, #0E2758 100%);
+      color: var(--rsd-white);
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--rsd-lime);
+    }
+
+    .modal-head-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .modal-head-sub {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: var(--rsd-white);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow-y: auto;
+    }
+
+    .modal-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--rsd-border);
+      background: #F8FAFC;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .detail-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .detail-box {
+      background: var(--rsd-bg);
+      border: 1px solid var(--rsd-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--rsd-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--rsd-navy);
+      word-break: break-word;
+    }
+
+    .file-preview-card {
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+
+    .file-preview-head {
+      background: #F1F5F9;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--rsd-border);
+    }
+
+    .file-preview-body {
+      padding: 14px;
+      background: #0B1528;
+      color: #E2E8F0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.6;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .file-preview-img {
+      display: block;
+      max-width: 100%;
+      max-height: 240px;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    .drive-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .drive-pill-label {
+      position: relative;
+      cursor: pointer;
+      display: block;
+    }
+
+    .drive-pill-label input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .drive-pill-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      background: var(--rsd-bg);
+      border: 1.5px solid var(--rsd-border);
+      color: var(--rsd-navy);
+      border-radius: 8px;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .drive-pill-label input:checked + .drive-pill-box {
+      background: var(--rsd-lime);
+      border-color: var(--rsd-lime);
+      color: var(--rsd-navy);
+    }
+
+    .cert-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #F3FAE8;
+      border: 1px solid rgba(140, 198, 63, 0.5);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .cert-banner.failed-banner {
+      background: var(--fail-bg);
+      border-color: #FCA5A5;
+    }
+
+    .cert-serial-big {
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 900;
+      color: var(--rsd-navy);
+    }
+
+    .cert-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding: 12px 14px;
+      background: var(--rsd-white);
+      border: 1px solid var(--rsd-border);
+      border-radius: 10px;
+    }
+
+    .cert-badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--rsd-navy);
+    }
+
+    .cert-badge-item img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .cert-badge-fallback {
+      display: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: #F3FAE8;
+      border: 1px solid rgba(140, 198, 63, 0.5);
+      color: var(--rsd-green);
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    /* =========================================================
+       6. TOAST NOTIFICATIONS
+    ========================================================= */
+    .toast-stack {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      width: calc(100vw - 40px);
+      pointer-events: none;
+    }
+
+    .toast {
+      pointer-events: auto;
+      background: var(--rsd-navy);
+      color: var(--rsd-white);
+      border-left: 4px solid var(--rsd-lime);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(5, 14, 34, 0.35);
+      animation: toastSlideIn 0.22s ease forwards;
+    }
+
+    .toast.toast-info { border-left-color: var(--rsd-cyan); }
+
+    @keyframes toastSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================================
+       7. RESPONSIVE BREAKPOINTS
+    ========================================================= */
+    @media (max-width: 1280px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .overview-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+      }
+
+      .sidebar-close-mobile {
+        display: inline-flex;
+      }
+
+      .main-area {
+        margin-left: 0;
+      }
+
+      .btn-hamburger {
+        display: inline-flex;
+      }
+
+      .global-search-form {
+        width: 210px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar {
+        padding: 10px 14px;
+      }
+
+      .workspace {
+        padding: 16px 14px;
+      }
+
+      .global-search-form,
+      .profile-meta {
+        display: none;
+      }
+
+      .profile-pill {
+        padding: 4px;
+      }
+
+      .topbar-title {
+        font-size: 16.5px;
+      }
+
+      .kpi-grid,
+      .detail-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .drive-pills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toolbar-search,
+      .toolbar-select {
+        width: 100%;
+      }
+
+      .login-card {
+        padding: 26px 20px;
+      }
+
+      .field-input,
+      .field-select,
+      .field-textarea {
+        font-size: 16px;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .modal-backdrop.print-target,
+      .modal-backdrop.print-target * {
+        visibility: visible;
+      }
+      .modal-backdrop.print-target {
+        position: absolute;
+        inset: 0;
+        background: #FFFFFF;
+        padding: 0;
+        display: block !important;
+      }
+      .modal-backdrop.print-target .modal-dialog {
+        max-width: 100%;
+        max-height: none;
+        box-shadow: none;
+        border: none;
+      }
+      .modal-backdrop.print-target .modal-close,
+      .modal-backdrop.print-target .modal-foot {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE 1: CLEAN, MINIMALIST ADMIN LOGIN SCREEN
+  ========================================================= -->
+  <section id="loginScreen" class="login-screen" aria-label="Admin Portal Sign In">
+    <!-- Subtle Cyan PCB Circuit Traces -->
+    <svg class="login-pcb-tl" viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#00C2FF" stroke-width="1.5" stroke-opacity="0.4">
+        <path d="M-10 28H125L165 68H310"/>
+        <path d="M-10 62H95L140 107H250L280 137H370"/>
+        <path d="M-10 96H70L115 141H205"/>
+        <path d="M180 0V36L208 64H350"/>
+      </g>
+      <g fill="#00C2FF" fill-opacity="0.82">
+        <circle cx="310" cy="68" r="3.5"/>
+        <circle cx="370" cy="137" r="3.5"/>
+        <circle cx="205" cy="141" r="3.5"/>
+        <circle cx="350" cy="64" r="3"/>
+      </g>
+    </svg>
+
+    <svg class="login-pcb-br" viewBox="0 0 540 260" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <g stroke="#00C2FF" stroke-width="1.5" stroke-opacity="0.4">
+        <path d="M550 225H395L350 180H210"/>
+        <path d="M550 190H425L375 140H265L235 110H140"/>
+        <path d="M550 155H455L405 105H305"/>
+      </g>
+      <g fill="#00C2FF" fill-opacity="0.82">
+        <circle cx="210" cy="180" r="3.5"/>
+        <circle cx="140" cy="110" r="3.5"/>
+        <circle cx="305" cy="105" r="3.5"/>
+      </g>
+    </svg>
+
+    <div class="login-card">
+      <div class="login-brand-row">
+        <div>
+          <img
+            src="https://rsd2.com/build/assets/logo-Cl2ju9WF.png"
+            alt="RSD2 Logo"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <div class="brand-fallback">
+            <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="7" fill="#8CC63F"/>
+              <rect x="4" y="4" width="28" height="28" rx="4" fill="#FFFFFF"/>
+              <circle cx="18" cy="18" r="9" stroke="#0066B2" stroke-width="2.2" stroke-dasharray="3 2"/>
+              <circle cx="18" cy="18" r="3.5" fill="#0066B2"/>
+            </svg>
+            <div class="brand-wordmark">
+              <span class="r-blue">R</span><span class="sd2-lime">SD2</span>
+            </div>
+          </div>
+        </div>
+        <span class="portal-pill"><span class="portal-pill-dot"></span>ADMIN PORTAL</span>
+      </div>
+
+      <h1 class="login-title">Sign in to Admin Portal</h1>
+      <p class="login-subtitle">
+        Manage customer intake requests, serialized erasure logs, failed drives, and batch payouts.
+      </p>
+
+      <div id="loginError" class="login-error" role="alert"></div>
+
+      <form id="loginForm" action="javascript:void(0)" onsubmit="return handleLogin(event);" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="loginEmail">Admin Email</label>
+          <input
+            id="loginEmail"
+            type="email"
+            class="field-input"
+            value="admin@rsd2.com"
+            placeholder="admin@rsd2.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input
+              id="loginPassword"
+              type="password"
+              class="field-input"
+              value="rsd2admin2026"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="password-toggle"
+              aria-label="Show or hide password"
+              onclick="toggleLoginPassword()"
+            >
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="login-options-row">
+          <label class="checkbox-label">
+            <input type="checkbox" checked />
+            <span>Remember me</span>
+          </label>
+          <button type="button" class="forgot-link" onclick="handleForgotPassword()">Forgot password?</button>
+        </div>
+
+        <button type="button" id="signInBtn" class="btn-primary btn-login-full" onclick="handleLogin(event)">
+          <span>Sign In to Admin Dashboard</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: RESPONSIVE SIDEBAR ADMIN DASHBOARD
+  ========================================================= -->
+  <div id="adminApp" class="dashboard-shell">
+    <!-- Mobile Drawer Overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- Fixed Left Sidebar (#081633) -->
+    <aside id="sidebar" class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-header">
+        <div class="sidebar-logo-pill">
+          <img
+            src="https://rsd2.com/build/assets/logo-Cl2ju9WF.png"
+            alt="RSD2 Logo"
+            class="brand-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <div class="brand-fallback">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect width="36" height="36" rx="7" fill="#8CC63F"/>
+              <rect x="4" y="4" width="28" height="28" rx="4" fill="#FFFFFF"/>
+              <circle cx="18" cy="18" r="9" stroke="#0066B2" stroke-width="2.2" stroke-dasharray="3 2"/>
+              <circle cx="18" cy="18" r="3.5" fill="#0066B2"/>
+            </svg>
+            <div class="brand-wordmark" style="font-size:20px;">
+              <span class="r-blue">R</span><span class="sd2-lime">SD2</span>
+            </div>
+          </div>
+
+          <button type="button" class="sidebar-close-mobile" aria-label="Close sidebar" onclick="closeSidebar()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <span class="sidebar-portal-badge">
+          <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+          R2v3 ADMIN PORTAL
+        </span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Operations</div>
+
+        <button type="button" class="nav-item active" data-view="overview" onclick="switchView('overview')">
+          <span class="nav-item-left">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+            <span>Overview</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="requests" onclick="switchView('requests')">
+          <span class="nav-item-left">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+            <span>Customer Requests &amp; Files</span>
+          </span>
+          <span id="navBadgeRequests" class="nav-badge nav-badge-lime">1</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="serials" onclick="switchView('serials')">
+          <span class="nav-item-left">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <span>Serial Number Lookup</span>
+          </span>
+        </button>
+
+        <div class="nav-section-label">Reporting &amp; Disposition</div>
+
+        <button type="button" class="nav-item" data-view="batches" onclick="switchView('batches')">
+          <span class="nav-item-left">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Batch Reports &amp; Payouts</span>
+          </span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="failed" onclick="switchView('failed')">
+          <span class="nav-item-left">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <span>Failed Drives Queue</span>
+          </span>
+          <span id="navBadgeFailed" class="nav-badge nav-badge-red">2</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="accounts" onclick="switchView('accounts')">
+          <span class="nav-item-left">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0z" />
+            </svg>
+            <span>Customer Portal Accounts</span>
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-support">
+          <span>Support Line</span>
+          <strong>888-333-1330</strong>
+        </div>
+        <button type="button" class="btn-signout" onclick="handleSignOut()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+          </svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Right Column -->
+    <div class="main-area">
+      <!-- Top Sticky Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="btn-hamburger" aria-label="Open menu" onclick="openSidebar()">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+            </svg>
+          </button>
+
+          <div class="page-title-block">
+            <div class="breadcrumb">
+              <span>RSD2 Admin</span>
+              <span>/</span>
+              <span id="breadcrumbCurrent" class="current">Overview</span>
+            </div>
+            <h1 id="topbarTitle" class="topbar-title">Overview</h1>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <form class="global-search-form" action="javascript:void(0)" onsubmit="return handleGlobalSearch(event);">
+            <input
+              id="globalSearchInput"
+              type="text"
+              class="global-search-input"
+              placeholder="Search serial, customer, batch..."
+              aria-label="Global search"
+            />
+            <button type="submit" class="global-search-btn">Search</button>
+          </form>
+
+          <button type="button" class="btn-primary btn-sm" onclick="openNewRequestModal()">
+            <span>+ Log Manual Request</span>
+          </button>
+
+          <div class="profile-pill-wrap">
+            <button type="button" class="profile-pill" onclick="toggleProfileMenu()" aria-label="Admin profile menu">
+              <span class="profile-avatar">AR</span>
+              <span class="profile-meta">
+                <span class="profile-name">Alex Rivera</span>
+                <span class="profile-role">R2v3 Ops Manager</span>
+              </span>
+            </button>
+
+            <div id="profileDropdown" class="profile-dropdown">
+              <div class="profile-dd-info">
+                <strong>Alex Rivera</strong>
+                admin@rsd2.com
+              </div>
+              <button type="button" class="profile-dd-btn" onclick="handleSignOut()">
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Views -->
+      <main class="workspace">
+
+        <!-- =====================================================
+             VIEW 1: OVERVIEW
+        ====================================================== -->
+        <section id="view-overview" class="view-section">
+          <!-- 5 Live KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Customer Requests</span>
+                <span class="kpi-icon blue">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiCustomerRequests" class="kpi-value">1</div>
+              <div class="kpi-trend positive">UnixSurplus (REQ-2026-041)</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Active Batches</span>
+                <span class="kpi-icon blue">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiActiveBatches" class="kpi-value">1</div>
+              <div class="kpi-trend positive">BATCH-2026-041 in review</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Drives Erased</span>
+                <span class="kpi-icon green">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiDrivesErased" class="kpi-value">8 / 10</div>
+              <div class="kpi-trend positive">NIST SP 800-88 / IEEE 2883</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Failed Drives Pending</span>
+                <span class="kpi-icon red">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiFailedPending" class="kpi-value">2</div>
+              <div id="kpiFailedSub" class="kpi-trend alert">Awaiting customer decision</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Estimated Payouts</span>
+                <span class="kpi-icon lime">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiEstimatedPayouts" class="kpi-value">$1,145.00</div>
+              <div class="kpi-trend positive">Grade A (5) &amp; Grade B (3)</div>
+            </div>
+          </div>
+
+          <!-- 7-Step Intake-to-Payout Pipeline Bar -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">7-Step Intake-to-Payout Pipeline</h2>
+                <p class="panel-subtitle">Synchronized with the RSD2 Landing Page &amp; Customer Portal (BATCH-2026-041 currently at Step 6)</p>
+              </div>
+              <span class="badge badge-lime">R2v3 Audited Chain of Custody</span>
+            </div>
+            <div class="pipeline-wrap">
+              <div id="pipelineStepsGrid" class="pipeline-steps"></div>
+            </div>
+          </div>
+
+          <!-- 2-Column Overview Grid -->
+          <div class="overview-grid">
+            <!-- Recent Customer Requests -->
+            <div class="panel-card" style="margin-bottom:0;">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Customer Requests</h2>
+                  <p class="panel-subtitle">Landing page submissions &amp; attached manifests</p>
+                </div>
+                <button type="button" class="btn-outline btn-sm" onclick="switchView('requests')">View All &rarr;</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Drives / Qty</th>
+                      <th>Attached File</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewRequestsBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Recent Serial Scans -->
+            <div class="panel-card" style="margin-bottom:0;">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Serial Scans</h2>
+                  <p class="panel-subtitle">Latest drives scanned, graded &amp; verified in BATCH-2026-041</p>
+                </div>
+                <button type="button" class="btn-outline btn-sm" onclick="switchView('serials')">Full DataTable &rarr;</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table compact">
+                  <thead>
+                    <tr>
+                      <th>Serial Number</th>
+                      <th>Model</th>
+                      <th>Grade</th>
+                      <th>Erasure Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="overviewSerialsBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 2: CUSTOMER REQUESTS & UPLOADED FILES (DATATABLE)
+        ====================================================== -->
+        <section id="view-requests" class="view-section hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Customer Requests &amp; Uploaded Files</h2>
+                <p class="panel-subtitle">Exact 1:1 record of all 8 landing page form fields and customer-uploaded manifests</p>
+              </div>
+              <button type="button" class="btn-lime" onclick="openNewRequestModal()">
+                <span>+ Log Manual Request</span>
+              </button>
+            </div>
+
+            <div class="table-toolbar">
+              <div class="toolbar-filters">
+                <input
+                  id="reqSearchInput"
+                  type="text"
+                  class="field-input toolbar-search"
+                  placeholder="Search name, company, email, notes, file..."
+                  oninput="renderRequestsTable()"
+                />
+                <select id="reqStatusFilter" class="field-select toolbar-select" onchange="renderRequestsTable()">
+                  <option value="ALL">All 7-Step Statuses</option>
+                  <option value="Step 1: Tell us what you have">Step 1: Tell us what you have</option>
+                  <option value="Step 2: We get back to you">Step 2: We get back to you</option>
+                  <option value="Step 3: Ship us your drives">Step 3: Ship us your drives</option>
+                  <option value="Step 4: We test and erase every drive">Step 4: We test and erase every drive</option>
+                  <option value="Step 5: Get your login">Step 5: Get your login</option>
+                  <option value="Step 6: Look up your drives">Step 6: Look up your drives</option>
+                  <option value="Step 7: Get your batch report and get paid">Step 7: Get your batch report and get paid</option>
+                </select>
+              </div>
+              <div id="reqCountLabel" style="font-size:12.5px; font-weight:800; color:var(--rsd-muted);"></div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Request ID &amp; Batch</th>
+                    <th>Name &amp; Company</th>
+                    <th>Email &amp; Phone</th>
+                    <th>Types of Drives</th>
+                    <th>Approx. Qty</th>
+                    <th>Anything We Should Know</th>
+                    <th>Attach File</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="requestsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 3: SERIAL NUMBER LOOKUP (FULL DATATABLE)
+        ====================================================== -->
+        <section id="view-serials" class="view-section hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Serial Number Lookup &amp; Erasure DataTable</h2>
+                <p class="panel-subtitle">Complete serialized audit records synchronized with Jennifer Leon's Customer Portal</p>
+              </div>
+              <div class="toolbar-actions">
+                <button type="button" class="btn-outline" onclick="exportSerialsCSV()">
+                  <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                  </svg>
+                  <span>Export CSV</span>
+                </button>
+                <button type="button" class="btn-primary" onclick="openSerialFormModal(null)">
+                  <span>+ Log New Serial</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="table-toolbar">
+              <div class="toolbar-filters">
+                <input
+                  id="serialSearchInput"
+                  type="text"
+                  class="field-input toolbar-search"
+                  placeholder="Search serial, model, customer, batch..."
+                  oninput="renderSerialsTable()"
+                />
+                <select id="serialGradeFilter" class="field-select toolbar-select" onchange="renderSerialsTable()">
+                  <option value="ALL">All Grades</option>
+                  <option value="Grade A">Grade A</option>
+                  <option value="Grade B">Grade B</option>
+                  <option value="Failed">Failed</option>
+                </select>
+                <select id="serialTypeFilter" class="field-select toolbar-select" onchange="renderSerialsTable()">
+                  <option value="ALL">All Drive Types</option>
+                  <option value="HDD">HDD</option>
+                  <option value="SATA SSD">SATA SSD</option>
+                  <option value="NVMe">NVMe</option>
+                </select>
+              </div>
+              <div id="serialCountLabel" style="font-size:12.5px; font-weight:800; color:var(--rsd-muted);"></div>
+            </div>
+
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Serial Number</th>
+                    <th>Customer &amp; Batch</th>
+                    <th>Drive Model &amp; Type</th>
+                    <th>Health %</th>
+                    <th>Grade</th>
+                    <th>Erasure Method &amp; Status</th>
+                    <th>Payout</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="serialsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 4: BATCH REPORTS & PAYOUTS
+        ====================================================== -->
+        <section id="view-batches" class="view-section hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Batch Reports &amp; Payouts</h2>
+                <p class="panel-subtitle">Dynamic batch aggregation matching Customer Portal batch summaries and payout status</p>
+              </div>
+              <span class="badge badge-lime">100% Serialized Verification</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Batch ID</th>
+                    <th>Customer &amp; Company</th>
+                    <th>Total Sent</th>
+                    <th>Grade A</th>
+                    <th>Grade B</th>
+                    <th>Failed</th>
+                    <th>Total Payout</th>
+                    <th>Payment Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="batchesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 5: FAILED DRIVES QUEUE
+        ====================================================== -->
+        <section id="view-failed" class="view-section hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Failed Drives Queue</h2>
+                <p class="panel-subtitle">Track failed drives and update disposition as customer decisions arrive</p>
+              </div>
+              <span class="badge badge-failed">Zero Lost Drives Policy</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Serial Number</th>
+                    <th>Customer &amp; Batch</th>
+                    <th>Drive Model &amp; Type</th>
+                    <th>SMART / Issue Notes</th>
+                    <th>Disposition Status</th>
+                    <th>Update Disposition</th>
+                    <th>Proof</th>
+                  </tr>
+                </thead>
+                <tbody id="failedTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =====================================================
+             VIEW 6: CUSTOMER PORTAL ACCOUNTS
+        ====================================================== -->
+        <section id="view-accounts" class="view-section hidden">
+          <div class="panel-card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Customer Portal Accounts</h2>
+                <p class="panel-subtitle">Manage customer portal logins for serial number test report lookups</p>
+              </div>
+              <button type="button" class="btn-primary" onclick="openCreateAccountModal()">
+                <span>+ Create Portal Account</span>
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Customer &amp; Company</th>
+                    <th>Portal Email</th>
+                    <th>Assigned Batches</th>
+                    <th>Drives Logged</th>
+                    <th>Portal Status</th>
+                    <th>Last Login</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="accountsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: CUSTOMER REQUEST & UPLOADED FILE VIEWER
+  ========================================================= -->
+  <div id="requestDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reqModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="reqModalTitle" class="modal-head-title">Customer Request &amp; Uploaded File</h3>
+          <p id="reqModalSub" class="modal-head-sub"></p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('requestDetailModal')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="reqModalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline" onclick="closeModal('requestDetailModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: LOG MANUAL REQUEST (ALL 8 LANDING PAGE FIELDS)
+  ========================================================= -->
+  <div id="newRequestModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="newReqTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="newReqTitle" class="modal-head-title">Log Manual Customer Request</h3>
+          <p class="modal-head-sub">Exact 8 landing page intake fields with real file upload support</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('newRequestModal')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="newRequestForm" action="javascript:void(0)" onsubmit="return handleCreateRequest(event);">
+        <div class="modal-body">
+          <div class="detail-grid-2">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="newReqName">Name *</label>
+              <input id="newReqName" type="text" class="field-input" placeholder="e.g., Jordan Patel" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="newReqCompany">Company *</label>
+              <input id="newReqCompany" type="text" class="field-input" placeholder="e.g., Pacific Coast Data" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="newReqEmail">Email *</label>
+              <input id="newReqEmail" type="email" class="field-input" placeholder="jordan@pacificdata.com" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="newReqPhone">Phone</label>
+              <input id="newReqPhone" type="tel" class="field-input" placeholder="(408) 555-0194" />
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top:16px;">
+            <span class="field-label">Types of drives (HDD, SATA SSD, NVMe, other)</span>
+            <div class="drive-pills-grid">
+              <label class="drive-pill-label">
+                <input type="checkbox" name="simDriveTypes" value="HDD" checked />
+                <span class="drive-pill-box">HDD</span>
+              </label>
+              <label class="drive-pill-label">
+                <input type="checkbox" name="simDriveTypes" value="SATA SSD" />
+                <span class="drive-pill-box">SATA SSD</span>
+              </label>
+              <label class="drive-pill-label">
+                <input type="checkbox" name="simDriveTypes" value="NVMe" />
+                <span class="drive-pill-box">NVMe</span>
+              </label>
+              <label class="drive-pill-label">
+                <input type="checkbox" name="simDriveTypes" value="Other" />
+                <span class="drive-pill-box">Other</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="newReqQty">Approximate quantity *</label>
+            <input id="newReqQty" type="text" class="field-input" placeholder="e.g., 25" required />
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="newReqNotes">Anything we should know (damaged, encrypted, etc.)</label>
+            <textarea id="newReqNotes" class="field-textarea" rows="3" placeholder="BitLocker encrypted server pulls, damaged sectors..."></textarea>
+          </div>
+
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label" for="newReqFile">Attach file</label>
+            <input id="newReqFile" type="file" class="field-input" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-outline" onclick="closeModal('newRequestModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Save Customer Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: CUSTOMER PORTAL PROOF CERTIFICATE (PRINTABLE)
+  ========================================================= -->
+  <div id="certModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="certModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="certModalTitle" class="modal-head-title">Customer Portal Proof Certificate</h3>
+          <p class="modal-head-sub">Exact R2v3 / NIST SP 800-88 / IEEE 2883 serialized report visible to the customer</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('certModal')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="certModalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline" onclick="closeModal('certModal')">Close</button>
+        <button type="button" class="btn-primary" onclick="printModal('certModal')">Print / Save Certificate</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: LOG NEW / EDIT SERIAL RECORD
+  ========================================================= -->
+  <div id="serialFormModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="serialFormTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="serialFormTitle" class="modal-head-title">Log New Serial Record</h3>
+          <p class="modal-head-sub">Updates the DataTable, KPIs, Batch Reports, and Failed Drives Queue live</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('serialFormModal')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="serialForm" action="javascript:void(0)" onsubmit="return handleSaveSerial(event);">
+        <input type="hidden" id="editSerialOriginal" value="" />
+        <div class="modal-body">
+          <div class="detail-grid-2">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfSerial">Serial Number *</label>
+              <input id="sfSerial" type="text" class="field-input" placeholder="e.g., WD-WMC4N099881" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfBatch">Batch ID *</label>
+              <input id="sfBatch" type="text" class="field-input" value="BATCH-2026-041" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfCustomer">Customer / Company *</label>
+              <input id="sfCustomer" type="text" class="field-input" value="UnixSurplus" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfModel">Drive Model &amp; Capacity *</label>
+              <input id="sfModel" type="text" class="field-input" placeholder="e.g., WD Ultrastar DC HC530 14TB" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfType">Drive Type *</label>
+              <select id="sfType" class="field-select">
+                <option value="HDD">HDD</option>
+                <option value="SATA SSD">SATA SSD</option>
+                <option value="NVMe">NVMe</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfHealthPct">Health % (0–100) *</label>
+              <input id="sfHealthPct" type="number" min="0" max="100" class="field-input" value="98" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfGrade">Grade *</label>
+              <select id="sfGrade" class="field-select">
+                <option value="Grade A">Grade A</option>
+                <option value="Grade B">Grade B</option>
+                <option value="Failed">Failed</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfPayout">Payout ($) *</label>
+              <input id="sfPayout" type="number" step="0.01" min="0" class="field-input" value="125.00" required />
+            </div>
+          </div>
+
+          <div class="detail-grid-2" style="margin-top:16px;">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfMethod">Erasure Method *</label>
+              <input id="sfMethod" type="text" class="field-input" value="NIST SP 800-88 Purge" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="sfStatus">Erasure Status *</label>
+              <input id="sfStatus" type="text" class="field-input" value="Erased & Verified" required />
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top:16px; margin-bottom:0;">
+            <label class="field-label" for="sfNotes">SMART / Diagnostic Notes</label>
+            <input id="sfNotes" type="text" class="field-input" placeholder="e.g., Passed extended self-test, 0 reallocated sectors" />
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-outline" onclick="closeModal('serialFormModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Save Serial Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 5: BATCH EXECUTIVE REPORT (PRINTABLE)
+  ========================================================= -->
+  <div id="batchDetailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="batchModalTitle">
+    <div class="modal-dialog wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="batchModalTitle" class="modal-head-title">Batch Executive Report</h3>
+          <p id="batchModalSub" class="modal-head-sub"></p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('batchDetailModal')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="batchModalBody" class="modal-body"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn-outline" onclick="closeModal('batchDetailModal')">Close</button>
+        <button type="button" class="btn-primary" onclick="printModal('batchDetailModal')">Print / Save Batch Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 6: CREATE CUSTOMER PORTAL ACCOUNT
+  ========================================================= -->
+  <div id="createAccountModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="createAccTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="createAccTitle" class="modal-head-title">Create Customer Portal Account</h3>
+          <p class="modal-head-sub">Provision a customer login so they can look up their drives by serial number</p>
+        </div>
+        <button type="button" class="modal-close" aria-label="Close" onclick="closeModal('createAccountModal')">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <form id="createAccountForm" action="javascript:void(0)" onsubmit="return handleCreateAccount(event);">
+        <div class="modal-body">
+          <div class="detail-grid-2">
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="accName">Customer Name *</label>
+              <input id="accName" type="text" class="field-input" placeholder="e.g., Jordan Patel" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="accCompany">Company *</label>
+              <input id="accCompany" type="text" class="field-input" placeholder="e.g., Pacific Coast Data" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="accEmail">Portal Email *</label>
+              <input id="accEmail" type="email" class="field-input" placeholder="jordan@pacificdata.com" required />
+            </div>
+            <div class="field-group" style="margin-bottom:0;">
+              <label class="field-label" for="accBatch">Assigned Batch ID *</label>
+              <input id="accBatch" type="text" class="field-input" placeholder="e.g., BATCH-2026-042" required />
+            </div>
+          </div>
+          <div class="field-group" style="margin-top:16px; margin-bottom:0;">
+            <label class="field-label" for="accStatus">Initial Status</label>
+            <select id="accStatus" class="field-select">
+              <option value="Active">Active (Send Login Email Immediately)</option>
+              <option value="Pending">Pending Activation</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn-outline" onclick="closeModal('createAccountModal')">Cancel</button>
+          <button type="submit" class="btn-primary">Create Portal Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <!-- =========================================================
+       SYNCHRONIZED VANILLA JAVASCRIPT APPLICATION LOGIC
+  ========================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------
+         1. SYNCHRONIZED SEED DATA (100% MATCHING CUSTOMER PORTAL)
+      ------------------------------------------------------- */
+      var customerRequests = [
+        {
+          id: 'REQ-2026-041',
+          batchId: 'BATCH-2026-041',
+          date: '2026-11-20',
+          name: 'Jennifer Leon',
+          company: 'UnixSurplus',
+          email: 'jennifer.leon@unixsurplus.com',
+          phone: '(408) 555-0194',
+          driveTypes: ['HDD', 'SATA SSD', 'NVMe'],
+          quantity: '10',
+          notes: '4 enterprise HDDs (2 may have SMART errors / bad sectors), 3 SATA SSDs pulled from retired servers, 3 NVMe drives with BitLocker encryption.',
+          fileName: 'unixsurplus_drive_manifest_nov2026.csv',
+          fileSize: '18 KB',
+          fileType: 'text/csv',
+          fileUploadedAt: '2026-11-20 09:15 PST',
+          filePreviewText:
+            'Serial,Model,DriveType,Notes\n' +
+            'WD-WMC4N098123,WD Ultrastar DC HC530 14TB,HDD,Enterprise HDD pull\n' +
+            'ST12000NM0008-01,Seagate Exos X14 12TB,HDD,Enterprise HDD pull\n' +
+            'ST8000NM0055-FAIL,Seagate Exos 7E8 8TB,HDD,Suspected SMART / bad sectors\n' +
+            'HUS726T6TALE6L4-FAIL,HGST Ultrastar 7K6 6TB,HDD,Suspected SMART / bad sectors\n' +
+            'SAM-S4EVNX0R441,Samsung PM883 1.92TB,SATA SSD,Retired server pull\n' +
+            'INT-SSDSC2KB019T8,Intel D3-S4510 1.92TB,SATA SSD,Retired server pull\n' +
+            'MIC-5300PRO-960G,Micron 5300 PRO 960GB,SATA SSD,Retired server pull\n' +
+            'SAM-PM9A3-384T-01,Samsung PM9A3 3.84TB U.2,NVMe,BitLocker encrypted\n' +
+            'KIO-CD6R-192T-02,Kioxia CD6-R 1.92TB,NVMe,BitLocker encrypted\n' +
+            'INT-P4510-200T-03,Intel DC P4510 2TB,NVMe,BitLocker encrypted',
+          fileDataUrl: null,
+          status: 'Step 6: Look up your drives'
+        }
+      ];
+
+      var serialRecords = [
+        {
+          serial: 'WD-WMC4N098123',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'WD Ultrastar DC HC530 14TB',
+          type: 'HDD',
+          healthPct: 98,
+          grade: 'Grade A',
+          erasureMethod: 'NIST SP 800-88 Purge',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 17:12 UTC',
+          certId: 'CERT-R2-2026-88412',
+          payout: 185.00,
+          notes: 'Passed Extended Self-Test · 0 Reallocated Sectors',
+          failedDecision: null
+        },
+        {
+          serial: 'ST12000NM0008-01',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Seagate Exos X14 12TB',
+          type: 'HDD',
+          healthPct: 95,
+          grade: 'Grade A',
+          erasureMethod: 'NIST SP 800-88 Purge',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 17:24 UTC',
+          certId: 'CERT-R2-2026-88413',
+          payout: 155.00,
+          notes: 'Healthy · 0 Pending Sectors · Passed Full Surface Scan',
+          failedDecision: null
+        },
+        {
+          serial: 'ST8000NM0055-FAIL',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Seagate Exos 7E8 8TB',
+          type: 'HDD',
+          healthPct: 18,
+          grade: 'Failed',
+          erasureMethod: 'Physical Destruction Pending',
+          erasureStatus: 'Failed — Awaiting Decision',
+          timestamp: '2026-11-24 17:41 UTC',
+          certId: 'HOLD-R2-2026-88414',
+          payout: 0.00,
+          notes: 'SMART Reallocated Sector Count critical (412 bad sectors)',
+          failedDecision: 'Awaiting Customer Decision'
+        },
+        {
+          serial: 'HUS726T6TALE6L4-FAIL',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'HGST Ultrastar 7K6 6TB',
+          type: 'HDD',
+          healthPct: 24,
+          grade: 'Failed',
+          erasureMethod: 'Physical Destruction Pending',
+          erasureStatus: 'Failed — Awaiting Decision',
+          timestamp: '2026-11-24 17:58 UTC',
+          certId: 'HOLD-R2-2026-88415',
+          payout: 0.00,
+          notes: 'Unrecoverable read errors during sector verification',
+          failedDecision: 'Awaiting Customer Decision'
+        },
+        {
+          serial: 'SAM-S4EVNX0R441',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Samsung PM883 1.92TB',
+          type: 'SATA SSD',
+          healthPct: 92,
+          grade: 'Grade B',
+          erasureMethod: 'IEEE 2883 Purge',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 18:10 UTC',
+          certId: 'CERT-R2-2026-88416',
+          payout: 110.00,
+          notes: 'Retired server pull · 8% TBW wear · Passed Full Verification',
+          failedDecision: null
+        },
+        {
+          serial: 'INT-SSDSC2KB019T8',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Intel D3-S4510 1.92TB',
+          type: 'SATA SSD',
+          healthPct: 96,
+          grade: 'Grade A',
+          erasureMethod: 'IEEE 2883 Purge',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 18:22 UTC',
+          certId: 'CERT-R2-2026-88417',
+          payout: 130.00,
+          notes: 'Retired server pull · 0 Media Errors · Passed Post-Wipe Verify',
+          failedDecision: null
+        },
+        {
+          serial: 'MIC-5300PRO-960G',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Micron 5300 PRO 960GB',
+          type: 'SATA SSD',
+          healthPct: 89,
+          grade: 'Grade B',
+          erasureMethod: 'IEEE 2883 Purge',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 18:36 UTC',
+          certId: 'CERT-R2-2026-88418',
+          payout: 75.00,
+          notes: 'Retired server pull · 11% Wear Level · Passed Full Verification',
+          failedDecision: null
+        },
+        {
+          serial: 'SAM-PM9A3-384T-01',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Samsung PM9A3 3.84TB U.2',
+          type: 'NVMe',
+          healthPct: 99,
+          grade: 'Grade A',
+          erasureMethod: 'IEEE 2883 Cryptographic Erase',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 18:49 UTC',
+          certId: 'CERT-R2-2026-88419',
+          payout: 210.00,
+          notes: 'BitLocker encryption cleared · 1% TBW wear · Verified',
+          failedDecision: null
+        },
+        {
+          serial: 'KIO-CD6R-192T-02',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Kioxia CD6-R 1.92TB',
+          type: 'NVMe',
+          healthPct: 97,
+          grade: 'Grade A',
+          erasureMethod: 'NIST SP 800-88 Cryptographic Erase',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 19:02 UTC',
+          certId: 'CERT-R2-2026-88420',
+          payout: 165.00,
+          notes: 'BitLocker encryption cleared · 0 Media Errors · Verified',
+          failedDecision: null
+        },
+        {
+          serial: 'INT-P4510-200T-03',
+          customer: 'UnixSurplus',
+          contactName: 'Jennifer Leon',
+          batchId: 'BATCH-2026-041',
+          model: 'Intel DC P4510 2TB',
+          type: 'NVMe',
+          healthPct: 90,
+          grade: 'Grade B',
+          erasureMethod: 'IEEE 2883 Cryptographic Erase',
+          erasureStatus: 'Erased & Verified',
+          timestamp: '2026-11-24 19:14 UTC',
+          certId: 'CERT-R2-2026-88421',
+          payout: 115.00,
+          notes: 'BitLocker encryption cleared · 10% Wear Level · Verified',
+          failedDecision: null
+        }
+      ];
+
+      var batchMeta = {
+        'BATCH-2026-041': {
+          customer: 'Jennifer Leon',
+          company: 'UnixSurplus',
+          paymentStatus: 'Pending',
+          date: '2026-11-22'
+        }
+      };
+
+      var portalAccounts = [
+        {
+          id: 'ACC-041',
+          name: 'Jennifer Leon',
+          company: 'UnixSurplus',
+          email: 'jennifer.leon@unixsurplus.com',
+          batches: ['BATCH-2026-041'],
+          status: 'Active',
+          lastLogin: '2026-11-25 02:18 PST'
+        }
+      ];
+
+      var VIEW_TITLES = {
+        overview: 'Overview',
+        requests: 'Customer Requests & Uploaded Files',
+        serials: 'Serial Number Lookup',
+        batches: 'Batch Reports & Payouts',
+        failed: 'Failed Drives Queue',
+        accounts: 'Customer Portal Accounts'
+      };
+
+      var SEVEN_STEPS = [
+        { num: '01', label: 'Step 1: Tell us what you have' },
+        { num: '02', label: 'Step 2: We get back to you' },
+        { num: '03', label: 'Step 3: Ship us your drives' },
+        { num: '04', label: 'Step 4: We test and erase every drive' },
+        { num: '05', label: 'Step 5: Get your login' },
+        { num: '06', label: 'Step 6: Look up your drives' },
+        { num: '07', label: 'Step 7: Get your batch report and get paid' }
+      ];
+
+      /* -------------------------------------------------------
+         2. BULLETPROOF LOGIN & SIGN OUT
+      ------------------------------------------------------- */
+      function handleLogin(e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        try {
+          var email = getValue('loginEmail');
+          var pwd = getValue('loginPassword');
+          var errEl = document.getElementById('loginError');
+
+          if (!email || !pwd) {
+            if (errEl) {
+              errEl.textContent = 'Please enter both your admin email and password.';
+              errEl.classList.add('show');
+            }
+            return false;
+          }
+
+          if (errEl) errEl.classList.remove('show');
+
+          var loginScreen = document.getElementById('loginScreen');
+          var adminApp = document.getElementById('adminApp');
+          if (loginScreen) loginScreen.style.display = 'none';
+          if (adminApp) adminApp.style.display = 'flex';
+
+          window.scrollTo(0, 0);
+          refreshAllViews();
+          showToast('Signed in to RSD2 Admin Portal');
+        } catch (err) {
+          console.error('Admin login error:', err);
+        }
+        return false;
+      }
+
+      function handleSignOut() {
+        var dd = document.getElementById('profileDropdown');
+        if (dd) dd.classList.remove('open');
+        closeSidebar();
+
+        var loginScreen = document.getElementById('loginScreen');
+        var adminApp = document.getElementById('adminApp');
+        if (adminApp) adminApp.style.display = 'none';
+        if (loginScreen) loginScreen.style.display = 'flex';
+
+        window.scrollTo(0, 0);
+        showToast('Signed out of RSD2 Admin Portal', 'info');
+      }
+
+      function toggleLoginPassword() {
+        var pwd = document.getElementById('loginPassword');
+        if (pwd) pwd.type = (pwd.type === 'password') ? 'text' : 'password';
+      }
+
+      function handleForgotPassword() {
+        var email = getValue('loginEmail') || 'admin@rsd2.com';
+        showToast('Password reset link sent to ' + email, 'info');
+      }
+
+      /* -------------------------------------------------------
+         3. NAVIGATION, SIDEBAR & GLOBAL SEARCH
+      ------------------------------------------------------- */
+      function switchView(viewKey) {
+        var sections = document.querySelectorAll('.view-section');
+        for (var i = 0; i < sections.length; i++) {
+          sections[i].classList.add('hidden');
+        }
+        var target = document.getElementById('view-' + viewKey);
+        if (target) target.classList.remove('hidden');
+
+        var navItems = document.querySelectorAll('.nav-item');
+        for (var j = 0; j < navItems.length; j++) {
+          navItems[j].classList.toggle('active', navItems[j].getAttribute('data-view') === viewKey);
+        }
+
+        var title = VIEW_TITLES[viewKey] || 'Overview';
+        setText('topbarTitle', title);
+        setText('breadcrumbCurrent', title);
+
+        closeSidebar();
+        refreshAllViews();
+      }
+
+      function openSidebar() {
+        var sb = document.getElementById('sidebar');
+        var ov = document.getElementById('sidebarOverlay');
+        if (sb) sb.classList.add('mobile-open');
+        if (ov) ov.classList.add('open');
+      }
+
+      function closeSidebar() {
+        var sb = document.getElementById('sidebar');
+        var ov = document.getElementById('sidebarOverlay');
+        if (sb) sb.classList.remove('mobile-open');
+        if (ov) ov.classList.remove('open');
+      }
+
+      function toggleProfileMenu() {
+        var dd = document.getElementById('profileDropdown');
+        if (dd) dd.classList.toggle('open');
+      }
+
+      function handleGlobalSearch(e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        var q = getValue('globalSearchInput');
+        if (!q) return false;
+        var upper = q.toUpperCase();
+
+        var serialHit = serialRecords.some(function (s) {
+          return s.serial.toUpperCase().indexOf(upper) !== -1 ||
+                 s.model.toUpperCase().indexOf(upper) !== -1 ||
+                 s.batchId.toUpperCase().indexOf(upper) !== -1;
+        });
+
+        if (serialHit) {
+          setValue('serialSearchInput', q);
+          setValue('serialGradeFilter', 'ALL');
+          setValue('serialTypeFilter', 'ALL');
+          switchView('serials');
+          showToast('Showing serial matches for "' + q + '"', 'info');
+        } else {
+          setValue('reqSearchInput', q);
+          setValue('reqStatusFilter', 'ALL');
+          switchView('requests');
+          showToast('Showing customer request matches for "' + q + '"', 'info');
+        }
+        return false;
+      }
+
+      /* -------------------------------------------------------
+         4. MASTER REFRESH & OVERVIEW
+      ------------------------------------------------------- */
+      function refreshAllViews() {
+        updateKPIsAndBadges();
+        renderPipeline();
+        renderOverviewTables();
+        renderRequestsTable();
+        renderSerialsTable();
+        renderBatchesTable();
+        renderFailedQueueTable();
+        renderAccountsTable();
+      }
+
+      function updateKPIsAndBadges() {
+        var totalRequests = customerRequests.length;
+        var batches = getComputedBatches();
+        var activeBatches = batches.filter(function (b) { return b.paymentStatus !== 'Paid'; }).length;
+        var erasedCount = serialRecords.filter(function (s) { return s.grade !== 'Failed'; }).length;
+        var totalDrives = serialRecords.length;
+        var failedPending = serialRecords.filter(function (s) {
+          return s.grade === 'Failed' && s.failedDecision === 'Awaiting Customer Decision';
+        }).length;
+        var totalPayout = serialRecords.reduce(function (sum, s) { return sum + Number(s.payout || 0); }, 0);
+
+        setText('kpiCustomerRequests', totalRequests);
+        setText('kpiActiveBatches', activeBatches);
+        setText('kpiDrivesErased', erasedCount + ' / ' + totalDrives);
+        setText('kpiFailedPending', failedPending);
+        setText('kpiEstimatedPayouts', formatCurrency(totalPayout));
+
+        setText('navBadgeRequests', totalRequests);
+        var failedBadge = document.getElementById('navBadgeFailed');
+        if (failedBadge) {
+          failedBadge.textContent = failedPending;
+          failedBadge.classList.toggle('hidden', failedPending === 0);
+        }
+
+        var failedSub = document.getElementById('kpiFailedSub');
+        if (failedSub) {
+          if (failedPending === 0) {
+            failedSub.textContent = 'All failed drives resolved ✓';
+            failedSub.className = 'kpi-trend positive';
+          } else {
+            failedSub.textContent = 'Awaiting customer decision';
+            failedSub.className = 'kpi-trend alert';
+          }
+        }
+      }
+
+      function renderPipeline() {
+        var primaryReq = customerRequests[0];
+        var currentStepIdx = 5; // Step 6 (0-indexed)
+        if (primaryReq) {
+          var found = SEVEN_STEPS.findIndex(function (st) { return st.label === primaryReq.status; });
+          if (found !== -1) currentStepIdx = found;
+        }
+
+        var grid = document.getElementById('pipelineStepsGrid');
+        if (!grid) return;
+        grid.innerHTML = SEVEN_STEPS.map(function (st, idx) {
+          var cls = idx < currentStepIdx ? 'completed' : (idx === currentStepIdx ? 'active' : '');
+          var statusTxt = idx < currentStepIdx ? 'Completed ✓' : (idx === currentStepIdx ? 'BATCH-2026-041 Active' : 'Upcoming');
+          return (
+            '<div class="pipeline-step ' + cls + '">' +
+              '<div class="pipeline-step-num">STEP ' + st.num + '</div>' +
+              '<div class="pipeline-step-name">' + escapeHtml(st.label.replace(/^Step \d+:\s*/, '')) + '</div>' +
+              '<div class="pipeline-step-count">' + statusTxt + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderOverviewTables() {
+        var reqBody = document.getElementById('overviewRequestsBody');
+        if (reqBody) {
+          reqBody.innerHTML = customerRequests.slice(0, 4).map(function (r) {
+            return (
+              '<tr>' +
+                '<td><span class="cell-primary">' + escapeHtml(r.name) + '</span><span class="cell-sub">' + escapeHtml(r.company) + '</span></td>' +
+                '<td><div class="drive-chips">' + r.driveTypes.map(function (t) { return '<span class="drive-chip">' + escapeHtml(t) + '</span>'; }).join('') + '</div><span class="cell-sub" style="margin-top:3px;">Qty: ' + escapeHtml(r.quantity) + '</span></td>' +
+                '<td>' + renderFilePillHTML(r) + '</td>' +
+                '<td>' + renderRequestStatusBadge(r.status) + '</td>' +
+                '<td><button type="button" class="btn-outline btn-sm" onclick="openRequestDetail(\'' + escapeJs(r.id) + '\')">View</button></td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+
+        var serBody = document.getElementById('overviewSerialsBody');
+        if (serBody) {
+          serBody.innerHTML = serialRecords.slice(0, 5).map(function (s) {
+            return (
+              '<tr>' +
+                '<td><span class="mono-serial" onclick="openCertModal(\'' + escapeJs(s.serial) + '\')">' + escapeHtml(s.serial) + '</span></td>' +
+                '<td><span class="cell-primary">' + escapeHtml(s.model) + '</span><span class="cell-sub">' + escapeHtml(s.type) + '</span></td>' +
+                '<td>' + renderGradeBadge(s.grade) + '</td>' +
+                '<td><span class="cell-sub" style="color:var(--rsd-text); font-weight:700;">' + escapeHtml(s.erasureStatus) + '</span></td>' +
+                '<td><button type="button" class="btn-outline btn-sm" onclick="openCertModal(\'' + escapeJs(s.serial) + '\')">Proof</button></td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+      }
+
+      /* -------------------------------------------------------
+         5. VIEW 2: CUSTOMER REQUESTS & UPLOADED FILES
+      ------------------------------------------------------- */
+      function renderRequestsTable() {
+        var q = getValue('reqSearchInput').toLowerCase();
+        var statusFilter = getValue('reqStatusFilter') || 'ALL';
+        var tbody = document.getElementById('requestsTableBody');
+        if (!tbody) return;
+
+        var filtered = customerRequests.filter(function (r) {
+          var mStatus = (statusFilter === 'ALL' || r.status === statusFilter);
+          var hay = (r.id + ' ' + (r.batchId || '') + ' ' + r.name + ' ' + r.company + ' ' + r.email + ' ' + r.phone + ' ' + r.driveTypes.join(' ') + ' ' + r.quantity + ' ' + r.notes + ' ' + (r.fileName || '')).toLowerCase();
+          return mStatus && (!q || hay.indexOf(q) !== -1);
+        });
+
+        setText('reqCountLabel', 'Showing ' + filtered.length + ' of ' + customerRequests.length + (customerRequests.length === 1 ? ' request' : ' requests'));
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" class="empty-state">No customer requests match your filters.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (r) {
+          return (
+            '<tr>' +
+              '<td><span class="mono-serial" onclick="openRequestDetail(\'' + escapeJs(r.id) + '\')">' + escapeHtml(r.id) + '</span><span class="cell-sub">' + escapeHtml(r.batchId || 'Unassigned') + '</span></td>' +
+              '<td><span class="cell-primary">' + escapeHtml(r.name) + '</span><span class="cell-sub">' + escapeHtml(r.company) + '</span></td>' +
+              '<td><span class="cell-primary" style="font-size:12.5px;">' + escapeHtml(r.email) + '</span><span class="cell-sub" style="color:var(--rsd-green); font-weight:700;">' + escapeHtml(r.phone || 'N/A') + '</span></td>' +
+              '<td><div class="drive-chips">' + r.driveTypes.map(function (t) { return '<span class="drive-chip">' + escapeHtml(t) + '</span>'; }).join('') + '</div></td>' +
+              '<td><strong style="color:var(--rsd-navy);">' + escapeHtml(r.quantity) + '</strong></td>' +
+              '<td style="max-width:250px;"><span class="cell-sub" style="color:var(--rsd-text);">' + escapeHtml(r.notes || 'None provided') + '</span></td>' +
+              '<td>' + renderFilePillHTML(r) + '</td>' +
+              '<td>' + renderRequestStatusBadge(r.status) + '</td>' +
+              '<td><button type="button" class="btn-primary btn-sm" onclick="openRequestDetail(\'' + escapeJs(r.id) + '\')">View Details</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function renderFilePillHTML(req) {
+        if (!req.fileName) return '<span class="cell-sub">No file attached</span>';
+        return (
+          '<button type="button" class="file-pill" onclick="openRequestDetail(\'' + escapeJs(req.id) + '\')" title="Preview &amp; download ' + escapeHtml(req.fileName) + '">' +
+            '<svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24" style="flex-shrink:0;"><path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 01-6.364-6.364l10.94-10.94A3 3 0 1119.5 7.372L8.552 18.32m.009-.01l-.01.01m5.699-9.941l-7.81 7.81a1.5 1.5 0 002.112 2.13" /></svg>' +
+            '<span class="file-pill-name">' + escapeHtml(req.fileName) + '</span>' +
+          '</button>'
+        );
+      }
+
+      function openRequestDetail(reqId) {
+        var req = customerRequests.find(function (r) { return r.id === reqId; });
+        var body = document.getElementById('reqModalBody');
+        if (!req || !body) return;
+
+        setText('reqModalTitle', req.name + ' — ' + req.company);
+        setText('reqModalSub', 'Request ID: ' + req.id + ' • Batch: ' + (req.batchId || 'Unassigned') + ' • Submitted: ' + req.date);
+
+        var statusOptions = SEVEN_STEPS.map(function (st) {
+          return '<option value="' + escapeHtml(st.label) + '" ' + (req.status === st.label ? 'selected' : '') + '>' + escapeHtml(st.label) + '</option>';
+        }).join('');
+
+        var fileContent = '';
+        if (req.fileDataUrl && req.fileType && req.fileType.indexOf('image/') === 0) {
+          fileContent = '<img src="' + req.fileDataUrl + '" alt="Uploaded customer attachment" class="file-preview-img" />';
+        } else {
+          fileContent = escapeHtml(req.filePreviewText || 'Attachment ready for download.');
+        }
+
+        var fileSection = req.fileName ? (
+          '<div class="file-preview-card">' +
+            '<div class="file-preview-head">' +
+              '<div>' +
+                '<strong style="color:var(--rsd-navy); font-size:13.5px;">Attached File: ' + escapeHtml(req.fileName) + '</strong>' +
+                '<div style="font-size:11.5px; color:var(--rsd-muted);">Size: ' + escapeHtml(req.fileSize) + ' &bull; Uploaded: ' + escapeHtml(req.fileUploadedAt) + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn-primary btn-sm" onclick="downloadRequestFile(\'' + escapeJs(req.id) + '\')">Download File</button>' +
+            '</div>' +
+            '<div class="file-preview-body">' + fileContent + '</div>' +
+          '</div>'
+        ) : '<div class="detail-box" style="margin-top:12px;">No file was attached with this request.</div>';
+
+        body.innerHTML =
+          '<div class="detail-grid-2">' +
+            '<div class="detail-box"><div class="detail-label">Name</div><div class="detail-value">' + escapeHtml(req.name) + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Company</div><div class="detail-value">' + escapeHtml(req.company) + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Email</div><div class="detail-value">' + escapeHtml(req.email) + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Phone</div><div class="detail-value" style="color:var(--rsd-green);">' + escapeHtml(req.phone || 'N/A') + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Types of drives</div><div class="drive-chips" style="margin-top:4px;">' + req.driveTypes.map(function (t) { return '<span class="drive-chip">' + escapeHtml(t) + '</span>'; }).join('') + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Approximate quantity</div><div class="detail-value">' + escapeHtml(req.quantity) + '</div></div>' +
+          '</div>' +
+          '<div class="detail-box" style="margin-bottom:14px;">' +
+            '<div class="detail-label">Anything we should know (damaged, encrypted, etc.)</div>' +
+            '<div class="detail-value" style="font-weight:600;">' + escapeHtml(req.notes || 'None provided') + '</div>' +
+          '</div>' +
+          '<div class="detail-box">' +
+            '<div class="detail-label">Update 7-Step Workflow Status</div>' +
+            '<select class="field-select" style="margin-top:4px;" onchange="updateRequestStatus(\'' + escapeJs(req.id) + '\', this.value)">' + statusOptions + '</select>' +
+          '</div>' +
+          fileSection;
+
+        openModal('requestDetailModal');
+      }
+
+      function updateRequestStatus(reqId, newStatus) {
+        var req = customerRequests.find(function (r) { return r.id === reqId; });
+        if (!req) return;
+        req.status = newStatus;
+        refreshAllViews();
+        showToast('Updated ' + req.id + ' to "' + newStatus + '"');
+      }
+
+      function downloadRequestFile(reqId) {
+        var req = customerRequests.find(function (r) { return r.id === reqId; });
+        if (!req || !req.fileName) return;
+
+        var a = document.createElement('a');
+        if (req.fileDataUrl) {
+          a.href = req.fileDataUrl;
+        } else {
+          var blob = new Blob([req.filePreviewText || ('RSD2 Attachment: ' + req.fileName)], { type: 'text/csv;charset=utf-8;' });
+          a.href = URL.createObjectURL(blob);
+        }
+        a.download = req.fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Downloaded ' + req.fileName);
+      }
+
+      function openNewRequestModal() {
+        var form = document.getElementById('newRequestForm');
+        if (form) form.reset();
+        openModal('newRequestModal');
+      }
+
+      function handleCreateRequest(e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        var name = getValue('newReqName');
+        var company = getValue('newReqCompany');
+        var email = getValue('newReqEmail');
+        var phone = getValue('newReqPhone') || '(888) 333-1330';
+        var qty = getValue('newReqQty');
+        var notes = getValue('newReqNotes');
+        var fileInput = document.getElementById('newReqFile');
+
+        var checked = document.querySelectorAll('input[name="simDriveTypes"]:checked');
+        var types = [];
+        for (var i = 0; i < checked.length; i++) types.push(checked[i].value);
+        if (types.length === 0) types = ['HDD'];
+
+        var nextNum = 41 + customerRequests.length;
+        var newId = 'REQ-2026-0' + nextNum;
+        var newBatch = 'BATCH-2026-0' + nextNum;
+
+        var finalize = function (fileName, fileSize, fileType, previewText, dataUrl) {
+          customerRequests.unshift({
+            id: newId,
+            batchId: newBatch,
+            date: '2026-11-25',
+            name: name,
+            company: company,
+            email: email,
+            phone: phone,
+            driveTypes: types,
+            quantity: qty,
+            notes: notes,
+            fileName: fileName,
+            fileSize: fileSize,
+            fileType: fileType,
+            fileUploadedAt: 'Just now',
+            filePreviewText: previewText,
+            fileDataUrl: dataUrl,
+            status: 'Step 1: Tell us what you have'
+          });
+
+          batchMeta[newBatch] = {
+            customer: name,
+            company: company,
+            paymentStatus: 'Pending',
+            date: '2026-11-25'
+          };
+
+          closeModal('newRequestModal');
+          switchView('requests');
+          showToast('Logged customer request ' + newId + ' for ' + name);
+        };
+
+        if (fileInput && fileInput.files && fileInput.files.length > 0) {
+          var f = fileInput.files[0];
+          var sizeStr = f.size < 1024 ? f.size + ' B' : (f.size < 1048576 ? Math.round(f.size / 1024) + ' KB' : (f.size / 1048576).toFixed(1) + ' MB');
+          var reader = new FileReader();
+
+          if (f.type && f.type.indexOf('image/') === 0) {
+            reader.onload = function (ev) { finalize(f.name, sizeStr, f.type, 'Image attachment', ev.target.result); };
+            reader.readAsDataURL(f);
+          } else if ((f.type && f.type.indexOf('text/') === 0) || /\.(csv|txt|json|log|xml)$/i.test(f.name)) {
+            reader.onload = function (ev) { finalize(f.name, sizeStr, f.type || 'text/plain', String(ev.target.result || '').slice(0, 3500), null); };
+            reader.readAsText(f);
+          } else {
+            reader.onload = function (ev) {
+              finalize(f.name, sizeStr, f.type || 'application/octet-stream', '[Uploaded File]\nFilename: ' + f.name + '\nSize: ' + sizeStr + '\nReady for download.', ev.target.result);
+            };
+            reader.readAsDataURL(f);
+          }
+        } else {
+          finalize('', '', '', '', null);
+        }
+        return false;
+      }
+
+      /* -------------------------------------------------------
+         6. VIEW 3: SERIAL NUMBER LOOKUP (DATATABLE)
+      ------------------------------------------------------- */
+      function renderSerialsTable() {
+        var q = getValue('serialSearchInput').toLowerCase();
+        var gradeF = getValue('serialGradeFilter') || 'ALL';
+        var typeF = getValue('serialTypeFilter') || 'ALL';
+        var tbody = document.getElementById('serialsTableBody');
+        if (!tbody) return;
+
+        var filtered = serialRecords.filter(function (s) {
+          var mGrade = (gradeF === 'ALL' || s.grade === gradeF);
+          var mType = (typeF === 'ALL' || s.type === typeF);
+          var hay = (s.serial + ' ' + s.model + ' ' + s.customer + ' ' + s.batchId + ' ' + s.erasureMethod + ' ' + s.erasureStatus).toLowerCase();
+          return mGrade && mType && (!q || hay.indexOf(q) !== -1);
+        });
+
+        setText('serialCountLabel', 'Showing ' + filtered.length + ' of ' + serialRecords.length + ' drives');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="8" class="empty-state">No serial records match your search or filters.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (s) {
+          var barClass = s.healthPct >= 90 ? 'health-high' : (s.healthPct >= 65 ? 'health-mid' : 'health-low');
+          return (
+            '<tr>' +
+              '<td><span class="mono-serial" onclick="openCertModal(\'' + escapeJs(s.serial) + '\')">' + escapeHtml(s.serial) + '</span></td>' +
+              '<td><span class="cell-primary">' + escapeHtml(s.customer) + '</span><span class="cell-sub">' + escapeHtml(s.batchId) + '</span></td>' +
+              '<td><span class="cell-primary">' + escapeHtml(s.model) + '</span><span class="drive-chip" style="margin-top:3px;">' + escapeHtml(s.type) + '</span></td>' +
+              '<td class="health-cell">' +
+                '<div class="health-bar-track"><div class="health-bar-fill ' + barClass + '" style="width:' + s.healthPct + '%;"></div></div>' +
+                '<span class="cell-sub"><strong style="color:var(--rsd-navy);">' + s.healthPct + '%</strong> Health</span>' +
+              '</td>' +
+              '<td>' + renderGradeBadge(s.grade) + '</td>' +
+              '<td><span class="cell-primary" style="font-size:12.5px;">' + escapeHtml(s.erasureMethod) + '</span><span class="cell-sub">' + escapeHtml(s.erasureStatus) + '</span></td>' +
+              '<td><strong style="color:var(--rsd-navy);">' + formatCurrency(s.payout) + '</strong></td>' +
+              '<td>' +
+                '<div class="action-btns">' +
+                  '<button type="button" class="btn-primary btn-sm" onclick="openCertModal(\'' + escapeJs(s.serial) + '\')">View Proof</button>' +
+                  '<button type="button" class="btn-outline btn-sm" onclick="openSerialFormModal(\'' + escapeJs(s.serial) + '\')">Edit</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function openCertModal(serial) {
+        var s = serialRecords.find(function (rec) { return rec.serial === serial; });
+        var body = document.getElementById('certModalBody');
+        if (!s || !body) return;
+
+        var isFailed = s.grade === 'Failed';
+        var barClass = s.healthPct >= 90 ? 'health-high' : (s.healthPct >= 65 ? 'health-mid' : 'health-low');
+
+        body.innerHTML =
+          '<div class="cert-banner ' + (isFailed ? 'failed-banner' : '') + '">' +
+            '<div>' +
+              '<div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--rsd-muted);">Serialized Drive Proof</div>' +
+              '<div class="cert-serial-big">' + escapeHtml(s.serial) + '</div>' +
+              '<div style="font-size:13px; color:var(--rsd-muted); font-weight:700;">' + escapeHtml(s.model + ' · ' + s.type) + '</div>' +
+            '</div>' +
+            '<div style="text-align:right;">' +
+              renderGradeBadge(s.grade) +
+              '<div style="font-size:11.5px; font-weight:800; color:var(--rsd-green); margin-top:6px;">Cert ID: ' + escapeHtml(s.certId) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="detail-grid-2">' +
+            '<div class="detail-box"><div class="detail-label">Customer &amp; Batch ID</div><div class="detail-value">' + escapeHtml(s.contactName + ' — ' + s.customer) + ' (' + escapeHtml(s.batchId) + ')</div></div>' +
+            '<div class="detail-box">' +
+              '<div class="detail-label">Health &amp; SMART Score (' + s.healthPct + '%)</div>' +
+              '<div class="health-bar-track" style="margin:6px 0;"><div class="health-bar-fill ' + barClass + '" style="width:' + s.healthPct + '%;"></div></div>' +
+              '<div style="font-size:12.5px; color:var(--rsd-muted); font-weight:700;">' + escapeHtml(s.notes || 'Passed diagnostics') + '</div>' +
+            '</div>' +
+            '<div class="detail-box"><div class="detail-label">Erasure Method</div><div class="detail-value">' + escapeHtml(s.erasureMethod) + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Erasure Status &amp; Timestamp</div><div class="detail-value">' + escapeHtml(s.erasureStatus) + ' (' + escapeHtml(s.timestamp) + ')</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Disposition</div><div class="detail-value">' + escapeHtml(s.failedDecision || 'Erased & Approved for Payout') + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Buyback Payout</div><div class="detail-value">' + formatCurrency(s.payout) + '</div></div>' +
+          '</div>' +
+          '<div class="cert-badges-row">' +
+            '<div class="cert-badge-item">' +
+              '<img src="https://rsd2.com/build/assets/isor2v30-Dml1lLkl.webp" alt="R2v3 Certified" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'inline-block\';" />' +
+              '<span class="cert-badge-fallback">R2v3 Certified</span>' +
+              '<span>R2v3 Certified</span>' +
+            '</div>' +
+            '<div class="cert-badge-item">' +
+              '<img src="https://rsd2.com/build/assets/nistsp80088certified-BJJ27kbE.webp" alt="NIST SP 800-88" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'inline-block\';" />' +
+              '<span class="cert-badge-fallback">NIST 800-88</span>' +
+              '<span>NIST SP 800-88</span>' +
+            '</div>' +
+            '<div class="cert-badge-item">' +
+              '<img src="https://rsd2.com/build/assets/ieee2883certified-DCc-ID8n.webp" alt="IEEE 2883" onerror="this.style.display=\'none\'; this.nextElementSibling.style.display=\'inline-block\';" />' +
+              '<span class="cert-badge-fallback">IEEE 2883</span>' +
+              '<span>IEEE 2883</span>' +
+            '</div>' +
+          '</div>';
+
+        openModal('certModal');
+      }
+
+      function openSerialFormModal(serialToEdit) {
+        var form = document.getElementById('serialForm');
+        if (form) form.reset();
+
+        if (serialToEdit) {
+          var rec = serialRecords.find(function (s) { return s.serial === serialToEdit; });
+          if (!rec) return;
+          setText('serialFormTitle', 'Edit Serial Record — ' + rec.serial);
+          setValue('editSerialOriginal', rec.serial);
+          setValue('sfSerial', rec.serial);
+          setValue('sfBatch', rec.batchId);
+          setValue('sfCustomer', rec.customer);
+          setValue('sfModel', rec.model);
+          setValue('sfType', rec.type);
+          setValue('sfHealthPct', rec.healthPct);
+          setValue('sfGrade', rec.grade);
+          setValue('sfPayout', Number(rec.payout).toFixed(2));
+          setValue('sfMethod', rec.erasureMethod);
+          setValue('sfStatus', rec.erasureStatus);
+          setValue('sfNotes', rec.notes || '');
+        } else {
+          setText('serialFormTitle', 'Log New Serial Record');
+          setValue('editSerialOriginal', '');
+          setValue('sfBatch', 'BATCH-2026-041');
+          setValue('sfCustomer', 'UnixSurplus');
+          setValue('sfMethod', 'NIST SP 800-88 Purge');
+          setValue('sfStatus', 'Erased & Verified');
+        }
+        openModal('serialFormModal');
+      }
+
+      function handleSaveSerial(e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        var orig = getValue('editSerialOriginal');
+        var grade = getValue('sfGrade');
+        var batchId = getValue('sfBatch').toUpperCase();
+        var customer = getValue('sfCustomer');
+
+        var payload = {
+          serial: getValue('sfSerial').toUpperCase(),
+          batchId: batchId,
+          customer: customer,
+          contactName: customer === 'UnixSurplus' ? 'Jennifer Leon' : customer,
+          model: getValue('sfModel'),
+          type: getValue('sfType'),
+          healthPct: Math.min(100, Math.max(0, parseInt(getValue('sfHealthPct'), 10) || 0)),
+          grade: grade,
+          erasureMethod: getValue('sfMethod'),
+          erasureStatus: getValue('sfStatus'),
+          timestamp: '2026-11-25 03:45 UTC',
+          certId: (grade === 'Failed' ? 'HOLD-R2-2026-' : 'CERT-R2-2026-') + Math.floor(88500 + Math.random() * 400),
+          payout: grade === 'Failed' ? 0 : (parseFloat(getValue('sfPayout')) || 0),
+          notes: getValue('sfNotes') || 'Verified at R2v3 facility',
+          failedDecision: grade === 'Failed' ? 'Awaiting Customer Decision' : null
+        };
+
+        if (!batchMeta[batchId]) {
+          batchMeta[batchId] = { customer: payload.contactName, company: customer, paymentStatus: 'Pending', date: '2026-11-25' };
+        }
+
+        if (orig) {
+          var idx = serialRecords.findIndex(function (s) { return s.serial === orig; });
+          if (idx !== -1) {
+            if (grade === 'Failed' && serialRecords[idx].failedDecision) {
+              payload.failedDecision = serialRecords[idx].failedDecision;
+            }
+            payload.certId = serialRecords[idx].certId;
+            serialRecords[idx] = payload;
+          }
+          showToast('Updated serial ' + payload.serial);
+        } else {
+          serialRecords.unshift(payload);
+          showToast('Logged new serial ' + payload.serial);
+        }
+
+        closeModal('serialFormModal');
+        refreshAllViews();
+        return false;
+      }
+
+      function exportSerialsCSV() {
+        var headers = ['Serial Number', 'Customer', 'Batch ID', 'Model', 'Drive Type', 'Health %', 'Grade', 'Erasure Method', 'Erasure Status', 'Payout', 'Notes'];
+        var rows = serialRecords.map(function (s) {
+          return [
+            s.serial, s.customer, s.batchId, s.model, s.type,
+            s.healthPct + '%', s.grade, s.erasureMethod, s.erasureStatus,
+            '$' + Number(s.payout).toFixed(2), s.notes || ''
+          ].map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+        });
+
+        var csv = headers.join(',') + '\n' + rows.join('\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'rsd2_admin_serial_erasure_log.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast('Exported ' + serialRecords.length + ' serial records to CSV');
+      }
+
+      /* -------------------------------------------------------
+         7. VIEW 4: BATCH REPORTS & PAYOUTS
+      ------------------------------------------------------- */
+      function getComputedBatches() {
+        var map = {};
+        Object.keys(batchMeta).forEach(function (bid) {
+          map[bid] = {
+            batchId: bid,
+            customer: batchMeta[bid].customer,
+            company: batchMeta[bid].company,
+            paymentStatus: batchMeta[bid].paymentStatus,
+            date: batchMeta[bid].date,
+            drives: [],
+            gradeA: 0,
+            gradeB: 0,
+            failed: 0,
+            totalPayout: 0
+          };
+        });
+
+        serialRecords.forEach(function (s) {
+          if (!map[s.batchId]) {
+            map[s.batchId] = {
+              batchId: s.batchId,
+              customer: s.contactName || s.customer,
+              company: s.customer,
+              paymentStatus: 'Pending',
+              date: '2026-11-25',
+              drives: [],
+              gradeA: 0,
+              gradeB: 0,
+              failed: 0,
+              totalPayout: 0
+            };
+          }
+          var b = map[s.batchId];
+          b.drives.push(s);
+          if (s.grade === 'Grade A') b.gradeA++;
+          else if (s.grade === 'Grade B') b.gradeB++;
+          else b.failed++;
+          b.totalPayout += Number(s.payout || 0);
+        });
+
+        return Object.keys(map).map(function (k) { return map[k]; }).filter(function (b) { return b.drives.length > 0; });
+      }
+
+      function renderBatchesTable() {
+        var tbody = document.getElementById('batchesTableBody');
+        if (!tbody) return;
+        var batches = getComputedBatches();
+
+        tbody.innerHTML = batches.map(function (b) {
+          var payBadge = b.paymentStatus === 'Paid'
+            ? '<span class="badge badge-grade-a">Paid</span>'
+            : '<span class="badge badge-grade-b">Pending</span>';
+
+          return (
+            '<tr>' +
+              '<td><span class="mono-serial" onclick="openBatchDetail(\'' + escapeJs(b.batchId) + '\')">' + escapeHtml(b.batchId) + '</span></td>' +
+              '<td><span class="cell-primary">' + escapeHtml(b.company) + '</span><span class="cell-sub">' + escapeHtml(b.customer) + ' &bull; ' + escapeHtml(b.date) + '</span></td>' +
+              '<td><strong>' + b.drives.length + '</strong></td>' +
+              '<td><span class="badge badge-grade-a">' + b.gradeA + '</span></td>' +
+              '<td><span class="badge badge-grade-b">' + b.gradeB + '</span></td>' +
+              '<td><span class="badge badge-failed">' + b.failed + '</span></td>' +
+              '<td><strong style="color:var(--rsd-navy);">' + formatCurrency(b.totalPayout) + '</strong></td>' +
+              '<td>' + payBadge + '</td>' +
+              '<td>' +
+                '<div class="action-btns">' +
+                  '<button type="button" class="btn-outline btn-sm" onclick="openBatchDetail(\'' + escapeJs(b.batchId) + '\')">Executive Report</button>' +
+                  '<button type="button" class="btn-primary btn-sm" onclick="toggleBatchPaid(\'' + escapeJs(b.batchId) + '\')">' + (b.paymentStatus === 'Paid' ? 'Mark Pending' : 'Mark Paid') + '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function toggleBatchPaid(batchId) {
+        if (!batchMeta[batchId]) return;
+        batchMeta[batchId].paymentStatus = (batchMeta[batchId].paymentStatus === 'Paid') ? 'Pending' : 'Paid';
+        refreshAllViews();
+        showToast('Batch ' + batchId + ' marked as ' + batchMeta[batchId].paymentStatus);
+      }
+
+      function openBatchDetail(batchId) {
+        var b = getComputedBatches().find(function (item) { return item.batchId === batchId; });
+        var body = document.getElementById('batchModalBody');
+        if (!b || !body) return;
+
+        setText('batchModalTitle', 'Batch Executive Report — ' + b.batchId);
+        setText('batchModalSub', b.customer + ' — ' + b.company + ' • ' + b.drives.length + ' drives logged');
+
+        var rows = b.drives.map(function (d) {
+          return (
+            '<tr>' +
+              '<td><span class="mono-serial" onclick="closeModal(\'batchDetailModal\'); openCertModal(\'' + escapeJs(d.serial) + '\')">' + escapeHtml(d.serial) + '</span></td>' +
+              '<td>' + escapeHtml(d.model) + '</td>' +
+              '<td>' + renderGradeBadge(d.grade) + '</td>' +
+              '<td>' + escapeHtml(d.erasureMethod) + '</td>' +
+              '<td><strong>' + formatCurrency(d.payout) + '</strong></td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        body.innerHTML =
+          '<div class="detail-grid-2">' +
+            '<div class="detail-box"><div class="detail-label">Grade Breakdown</div><div class="detail-value">Total: ' + b.drives.length + ' &nbsp;|&nbsp; Grade A: ' + b.gradeA + ' &nbsp;|&nbsp; Grade B: ' + b.gradeB + ' &nbsp;|&nbsp; Failed: ' + b.failed + '</div></div>' +
+            '<div class="detail-box"><div class="detail-label">Total Payout &amp; Status</div><div class="detail-value">' + formatCurrency(b.totalPayout) + ' (' + escapeHtml(b.paymentStatus) + ')</div></div>' +
+          '</div>' +
+          '<div class="table-responsive" style="margin-bottom:14px;">' +
+            '<table class="data-table compact">' +
+              '<thead><tr><th>Serial Number</th><th>Model</th><th>Grade</th><th>Erasure Method</th><th>Payout</th></tr></thead>' +
+              '<tbody>' + rows + '</tbody>' +
+            '</table>' +
+          '</div>' +
+          '<div class="cert-badges-row">' +
+            '<div class="cert-badge-item"><img src="https://rsd2.com/build/assets/isor2v30-Dml1lLkl.webp" alt="R2v3 Certified" onerror="this.style.display=\'none\';" /><span>R2v3 Certified</span></div>' +
+            '<div class="cert-badge-item"><img src="https://rsd2.com/build/assets/nistsp80088certified-BJJ27kbE.webp" alt="NIST SP 800-88" onerror="this.style.display=\'none\';" /><span>NIST SP 800-88</span></div>' +
+            '<div class="cert-badge-item"><img src="https://rsd2.com/build/assets/ieee2883certified-DCc-ID8n.webp" alt="IEEE 2883" onerror="this.style.display=\'none\';" /><span>IEEE 2883</span></div>' +
+          '</div>';
+
+        openModal('batchDetailModal');
+      }
+
+      /* -------------------------------------------------------
+         8. VIEW 5: FAILED DRIVES QUEUE
+      ------------------------------------------------------- */
+      function renderFailedQueueTable() {
+        var tbody = document.getElementById('failedTableBody');
+        if (!tbody) return;
+        var failed = serialRecords.filter(function (s) { return s.grade === 'Failed'; });
+
+        if (failed.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="empty-state">No failed drives in queue.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = failed.map(function (s) {
+          var dec = s.failedDecision || 'Awaiting Customer Decision';
+          var decBadge = dec === 'Awaiting Customer Decision'
+            ? '<span class="badge badge-failed">' + escapeHtml(dec) + '</span>'
+            : (dec.indexOf('Return') !== -1 ? '<span class="badge badge-info">' + escapeHtml(dec) + '</span>' : '<span class="badge badge-lime">' + escapeHtml(dec) + '</span>');
+
+          return (
+            '<tr>' +
+              '<td><span class="mono-serial" onclick="openCertModal(\'' + escapeJs(s.serial) + '\')">' + escapeHtml(s.serial) + '</span></td>' +
+              '<td><span class="cell-primary">' + escapeHtml(s.customer) + '</span><span class="cell-sub">' + escapeHtml(s.batchId) + '</span></td>' +
+              '<td><span class="cell-primary">' + escapeHtml(s.model) + '</span><span class="cell-sub">' + escapeHtml(s.type) + ' &bull; ' + s.healthPct + '% Health</span></td>' +
+              '<td style="max-width:250px;"><span class="cell-sub" style="color:var(--fail-text); font-weight:700;">' + escapeHtml(s.notes || 'SMART diagnostics failed') + '</span></td>' +
+              '<td>' + decBadge + '</td>' +
+              '<td>' +
+                '<select class="inline-select" onchange="updateFailedDisposition(\'' + escapeJs(s.serial) + '\', this.value)">' +
+                  '<option value="Awaiting Customer Decision" ' + (dec === 'Awaiting Customer Decision' ? 'selected' : '') + '>Awaiting Customer Decision</option>' +
+                  '<option value="R2v3 Certified Shredding (Free + Cert)" ' + (dec === 'R2v3 Certified Shredding (Free + Cert)' ? 'selected' : '') + '>R2v3 Certified Shredding (Free + Cert)</option>' +
+                  '<option value="Return Drive to Customer" ' + (dec === 'Return Drive to Customer' ? 'selected' : '') + '>Return Drive to Customer</option>' +
+                '</select>' +
+              '</td>' +
+              '<td><button type="button" class="btn-outline btn-sm" onclick="openCertModal(\'' + escapeJs(s.serial) + '\')">View Proof</button></td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function updateFailedDisposition(serial, decision) {
+        var rec = serialRecords.find(function (s) { return s.serial === serial; });
+        if (!rec) return;
+        rec.failedDecision = decision;
+        if (decision === 'Return Drive to Customer') {
+          rec.erasureStatus = 'Scheduled for Customer Return';
+          rec.erasureMethod = 'Customer Return Authorized';
+        } else if (decision === 'R2v3 Certified Shredding (Free + Cert)') {
+          rec.erasureStatus = 'Queued for R2v3 Shredding';
+          rec.erasureMethod = 'R2v3 Physical Destruction Authorized';
+        } else {
+          rec.erasureStatus = 'Failed — Awaiting Decision';
+          rec.erasureMethod = 'Physical Destruction Pending';
+        }
+        refreshAllViews();
+        showToast('Updated ' + serial + ' disposition to "' + decision + '"');
+      }
+
+      /* -------------------------------------------------------
+         9. VIEW 6: CUSTOMER PORTAL ACCOUNTS
+      ------------------------------------------------------- */
+      function renderAccountsTable() {
+        var tbody = document.getElementById('accountsTableBody');
+        if (!tbody) return;
+
+        tbody.innerHTML = portalAccounts.map(function (acc) {
+          var drivesCount = serialRecords.filter(function (s) {
+            return acc.batches.indexOf(s.batchId) !== -1 || s.customer === acc.company;
+          }).length;
+
+          var statusBadge = acc.status === 'Active'
+            ? '<span class="badge badge-grade-a">Active</span>'
+            : '<span class="badge badge-grade-b">Disabled</span>';
+
+          return (
+            '<tr>' +
+              '<td><span class="cell-primary">' + escapeHtml(acc.name) + '</span><span class="cell-sub">' + escapeHtml(acc.company) + '</span></td>' +
+              '<td><span style="font-weight:700; color:var(--rsd-blue);">' + escapeHtml(acc.email) + '</span></td>' +
+              '<td><div class="drive-chips">' + acc.batches.map(function (b) { return '<span class="drive-chip">' + escapeHtml(b) + '</span>'; }).join('') + '</div></td>' +
+              '<td><strong>' + drivesCount + ' drives</strong></td>' +
+              '<td>' + statusBadge + '</td>' +
+              '<td><span class="cell-sub">' + escapeHtml(acc.lastLogin) + '</span></td>' +
+              '<td>' +
+                '<div class="action-btns">' +
+                  '<button type="button" class="btn-outline btn-sm" onclick="resendPortalEmail(\'' + escapeJs(acc.id) + '\')">Resend Login</button>' +
+                  '<button type="button" class="btn-primary btn-sm" onclick="togglePortalAccount(\'' + escapeJs(acc.id) + '\')">' + (acc.status === 'Active' ? 'Disable' : 'Activate') + '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function resendPortalEmail(accId) {
+        var acc = portalAccounts.find(function (a) { return a.id === accId; });
+        if (acc) showToast('Portal login credentials resent to ' + acc.email);
+      }
+
+      function togglePortalAccount(accId) {
+        var acc = portalAccounts.find(function (a) { return a.id === accId; });
+        if (!acc) return;
+        acc.status = (acc.status === 'Active') ? 'Disabled' : 'Active';
+        refreshAllViews();
+        showToast('Portal access for ' + acc.name + ' set to ' + acc.status);
+      }
+
+      function openCreateAccountModal() {
+        var form = document.getElementById('createAccountForm');
+        if (form) form.reset();
+        openModal('createAccountModal');
+      }
+
+      function handleCreateAccount(e) {
+        if (e && typeof e.preventDefault === 'function') e.preventDefault();
+        var name = getValue('accName');
+        var company = getValue('accCompany');
+        var email = getValue('accEmail');
+        var batch = getValue('accBatch').toUpperCase();
+        var status = getValue('accStatus');
+
+        portalAccounts.unshift({
+          id: 'ACC-' + (42 + portalAccounts.length),
+          name: name,
+          company: company,
+          email: email,
+          batches: [batch],
+          status: status,
+          lastLogin: status === 'Active' ? 'Invite sent just now' : 'Pending activation'
+        });
+
+        closeModal('createAccountModal');
+        refreshAllViews();
+        showToast('Created portal account for ' + name + ' (' + email + ')');
+        return false;
+      }
+
+      /* -------------------------------------------------------
+         10. UTILITIES, MODALS & TOASTS
+      ------------------------------------------------------- */
+      function renderGradeBadge(grade) {
+        if (grade === 'Grade A') return '<span class="badge badge-grade-a">Grade A</span>';
+        if (grade === 'Grade B') return '<span class="badge badge-grade-b">Grade B</span>';
+        return '<span class="badge badge-failed">Failed</span>';
+      }
+
+      function renderRequestStatusBadge(status) {
+        if (status.indexOf('Step 1') === 0) return '<span class="badge badge-lime">' + escapeHtml(status) + '</span>';
+        if (status.indexOf('Step 7') === 0) return '<span class="badge badge-grade-a">' + escapeHtml(status) + '</span>';
+        return '<span class="badge badge-info">' + escapeHtml(status) + '</span>';
+      }
+
+      function formatCurrency(val) {
+        return '$' + Number(val || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function openModal(id) {
+        var el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        var el = document.getElementById(id);
+        if (el) {
+          el.classList.remove('open');
+          el.classList.remove('print-target');
+        }
+      }
+
+      function printModal(id) {
+        var all = document.querySelectorAll('.modal-backdrop');
+        for (var i = 0; i < all.length; i++) all[i].classList.remove('print-target');
+        var target = document.getElementById(id);
+        if (target) {
+          target.classList.add('print-target');
+          window.print();
+        }
+      }
+
+      function showToast(message, type) {
+        var stack = document.getElementById('toastStack');
+        if (!stack) return;
+        var toast = document.createElement('div');
+        toast.className = 'toast' + (type === 'info' ? ' toast-info' : '');
+        toast.textContent = message;
+        stack.appendChild(toast);
+
+        setTimeout(function () {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.25s ease';
+          setTimeout(function () {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 260);
+        }, 3400);
+      }
+
+      function setText(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      }
+
+      function setValue(id, val) {
+        var el = document.getElementById(id);
+        if (el) el.value = String(val);
+      }
+
+      function getValue(id) {
+        var el = document.getElementById(id);
+        return el ? el.value.trim() : '';
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function escapeJs(str) {
+        return String(str == null ? '' : str).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      }
+
+      /* -------------------------------------------------------
+         11. INITIALIZATION & GLOBAL EXPORTS
+      ------------------------------------------------------- */
+      document.addEventListener('DOMContentLoaded', function () {
+        ['loginEmail', 'loginPassword'].forEach(function (id) {
+          var input = document.getElementById(id);
+          if (input) {
+            input.addEventListener('keydown', function (e) {
+              if (e.key === 'Enter') handleLogin(e);
+            });
+          }
+        });
+
+        document.addEventListener('click', function (e) {
+          var wrap = document.querySelector('.profile-pill-wrap');
+          var dd = document.getElementById('profileDropdown');
+          if (wrap && dd && !wrap.contains(e.target)) {
+            dd.classList.remove('open');
+          }
+        });
+
+        var modalIds = ['requestDetailModal', 'newRequestModal', 'certModal', 'serialFormModal', 'batchDetailModal', 'createAccountModal'];
+        modalIds.forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('click', function (e) {
+              if (e.target === el) closeModal(id);
+            });
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            modalIds.forEach(closeModal);
+            closeSidebar();
+          }
+        });
+      });
+
+      window.handleLogin = handleLogin;
+      window.handleSignOut = handleSignOut;
+      window.toggleLoginPassword = toggleLoginPassword;
+      window.handleForgotPassword = handleForgotPassword;
+      window.switchView = switchView;
+      window.openSidebar = openSidebar;
+      window.closeSidebar = closeSidebar;
+      window.toggleProfileMenu = toggleProfileMenu;
+      window.handleGlobalSearch = handleGlobalSearch;
+      window.renderRequestsTable = renderRequestsTable;
+      window.openRequestDetail = openRequestDetail;
+      window.updateRequestStatus = updateRequestStatus;
+      window.downloadRequestFile = downloadRequestFile;
+      window.openNewRequestModal = openNewRequestModal;
+      window.handleCreateRequest = handleCreateRequest;
+      window.renderSerialsTable = renderSerialsTable;
+      window.openCertModal = openCertModal;
+      window.openSerialFormModal = openSerialFormModal;
+      window.handleSaveSerial = handleSaveSerial;
+      window.exportSerialsCSV = exportSerialsCSV;
+      window.openBatchDetail = openBatchDetail;
+      window.toggleBatchPaid = toggleBatchPaid;
+      window.updateFailedDisposition = updateFailedDisposition;
+      window.resendPortalEmail = resendPortalEmail;
+      window.togglePortalAccount = togglePortalAccount;
+      window.openCreateAccountModal = openCreateAccountModal;
+      window.handleCreateAccount = handleCreateAccount;
+      window.openModal = openModal;
+      window.closeModal = closeModal;
+      window.printModal = printModal;
+    })();
+  </script>
+</body>
+</html>
