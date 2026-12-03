@@ -178,13 +178,11 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
 #u2026-page .u2026-rates-foot{margin-top:16px;max-width:92ch}
 </style>
 <style>
-/* ---------------------------- SECTION 5 · PDU services band */
-#u2026-page .u2026-pdu{padding:clamp(44px,5.5vw,80px) 0;background:linear-gradient(100deg,#e7f3fc 0%,#f3f9fe 52%,#eaf2fb 100%);border-block:1px solid #dae8f6}
-#u2026-page .u2026-pdu-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(20px,3vw,48px)}
-#u2026-page .u2026-pdu-copy{display:grid;gap:10px}
-#u2026-page .u2026-pdu-title{font-size:clamp(21px,2.3vw,30px);line-height:1.2;letter-spacing:-.02em;font-weight:800}
-#u2026-page .u2026-pdu-text{max-width:78ch;color:#3f5069;font-size:15.5px}
-#u2026-page .u2026-pdu .u2026-btn{white-space:nowrap}
+/* ---------------------------- SECTION 5 · PDU band (mid-page) */
+/* Same dark treatment as the final CTA band, with tighter vertical padding
+   because it sits between two content sections. Two classes so it wins over
+   .u2026-band regardless of source order. */
+#u2026-page .u2026-band.u2026-band--tight{padding:clamp(52px,6vw,88px) 0}
 
 /* ---------------------------- SECTION 6 · how it works */
 #u2026-page .u2026-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(28px,3.5vw,44px)}
@@ -237,8 +235,7 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
   #u2026-page .u2026-trust-item:nth-child(-n+2){border-bottom:1px solid var(--u2026-line)}
   #u2026-page .u2026-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
   #u2026-page .u2026-step::after{display:none}
-  #u2026-page .u2026-pdu-inner{grid-template-columns:1fr;justify-items:start}
-  #u2026-page .u2026-pdu .u2026-btn{width:100%;max-width:340px}
+  #u2026-page .u2026-band .u2026-h2{font-size:clamp(25px,3.6vw,34px)}
 }
 @media (max-width:900px){
   #u2026-page .u2026-svc-grid{grid-template-columns:1fr}
@@ -247,7 +244,7 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
 @media (max-width:760px){
   #u2026-page .u2026-wrap{width:min(var(--u2026-container),100% - 36px)}
   #u2026-page .u2026-hero{padding-top:clamp(48px,10vw,72px);padding-bottom:clamp(96px,16vw,128px)}
-  #u2026-page .u2026-sec,#u2026-page .u2026-pdu{padding-top:clamp(44px,9vw,64px);padding-bottom:clamp(44px,9vw,64px)}
+  #u2026-page .u2026-sec{padding-top:clamp(44px,9vw,64px);padding-bottom:clamp(44px,9vw,64px)}
   #u2026-page .u2026-hero-actions{display:grid;grid-template-columns:1fr;gap:10px;width:100%;max-width:320px}
   #u2026-page .u2026-hero-actions .u2026-btn{width:100%}
   #u2026-page .u2026-trust{margin-top:-64px}
