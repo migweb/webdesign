@@ -1,0 +1,1027 @@
+<!--
+  ============================================================================
+  UNIXSURPLUS · UXR Server Racks — product page (2026 mockup)
+  ----------------------------------------------------------------------------
+  Page slug ........ unixsurplus.com/uxr-server-racks/
+  Built from ....... unixsurplus-homepage-we-buy-2026-v2.html (same design
+                     system: Rubik, #45a5dc brand blue, #0a1220 ink, 1570px
+                     container, u2026-* class prefix, #u2026-page isolation).
+
+  PAGE TITLE TAG (set in BigCommerce page settings, not in this block):
+    UXR Server Racks | 42U, 45U, 48U & 52U Server Rack Cabinets | UNIXSurplus
+
+  META DESCRIPTION (suggested):
+    UXR server racks in 42U, 45U, 48U and 52U heights, 24" and 30" widths,
+    43" or 48" depths. Adjustable shelves, cable management, rear-door
+    cooling and PDU options. Talk to UNIXSurplus sales: 877-864-9123.
+
+  WHAT LIVES HERE vs. THE INSTALLATION LANDING PAGE
+    · This page  = product only (sizes, rack types, cooling, options, catalog).
+    · Labor-rate columns (1 / 3 / 5 / 10+), Services rows and the full PDU
+      paragraph moved to the Rack Installation Services page:
+      https://unixsurplus.com/rack-installation-services/
+      >>> TO CONFIRM BEFORE PUBLISH: final slug of that landing page. Every
+      >>> installation link below uses /rack-installation-services/ and is
+      >>> commented where it appears.
+
+  LINK NOTES (verified 12/2026)
+    · 10 of the 12 table SKUs resolve to live product pages on unixsurplus.com.
+    · UXR-42u-24w-43d and UXR-45u-24w-48d currently have no published product
+      page (the slugs the old page pointed at return 404), so those two rows
+      use a "Check availability" link to the store search. See the comment
+      above the model table in SECTION 2.
+    · /rack-installation-services/ is not published yet - that is the landing
+      page this redesign is meant to pair with. Re-point the three CTA links
+      if the final slug differs.
+
+  Art direction note: the hero product image is the dark "reflective studio"
+  render (Three Black Rack Cabinets in Reflective Studio.png, 1536x1024). Its
+  own background is #06102A with blue rim light, so it is framed as a dark
+  panel (no white stage): rounded corners, hairline light rim, deep shadow and
+  the blue halo showing around the edges.
+  ----------------------------------------------------------------------------
+  >>> PRODUCTION STEP: the file is referenced from this folder for review.
+  >>> Upload it to BigCommerce -> Images -> image manager, then change the hero
+  >>> <img src="..."> to the CDN URL already staged in its data-prod-src
+  >>> attribute. Nothing else needs touching.
+  ============================================================================
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+/* ===================== theme isolation layer =====================
+   Everything is scoped with #u2026-page (ID specificity) so the
+   store theme cannot override this block. The reset below neutralises
+   the theme's element styles (headings, paragraphs, lists, links,
+   images, form controls, buttons, tables) inside this page only.
+   ================================================================ */
+#u2026-page, #u2026-page *{box-sizing:border-box}
+#u2026-page :where(h1,h2,h3,h4,h5,h6){margin:0;padding:0;border:0;background:none;font-family:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;text-transform:none}
+#u2026-page :where(p){margin:0;padding:0}
+#u2026-page :where(ul,ol){margin:0;padding:0;list-style:none}
+#u2026-page :where(li){margin:0;padding:0}
+#u2026-page :where(a){color:inherit;text-decoration:none}
+#u2026-page :where(img,video){display:block;max-width:100%;height:auto;border:0}
+#u2026-page :where(svg){max-width:100%}
+#u2026-page :where(button){margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-transform:none;letter-spacing:inherit;box-shadow:none}
+#u2026-page :where(input,textarea,select){margin:0;font-family:inherit;font-size:inherit;line-height:normal;color:inherit;text-transform:none}
+#u2026-page :where(table){margin:0;border:0;border-collapse:collapse;border-spacing:0;width:100%;background:none}
+#u2026-page :where(th,td){padding:0;border:0;background:none;text-align:left;vertical-align:top;font-weight:inherit;color:inherit}
+
+#u2026-page{
+  --u2026-ink:#0a1220;
+  --u2026-ink-soft:#1a2740;
+  --u2026-muted:#5d6b83;
+  --u2026-canvas:#f4f6fb;
+  --u2026-line:#e4e9f3;
+  --u2026-brand:#45a5dc;
+  --u2026-brand-2:#45a5dc;
+  --u2026-accent:#45a5dc;
+  --u2026-grad:#45a5dc;
+  --u2026-radius-lg:28px;
+  --u2026-radius:18px;
+  --u2026-shadow-sm:0 6px 18px -8px rgba(10,18,32,.22);
+  --u2026-shadow:0 24px 60px -28px rgba(10,18,32,.35);
+  --u2026-container:1570px;
+  --u2026-font:"Rubik",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-family:var(--u2026-font);
+  font-size:16px;
+  line-height:1.65;
+  color:var(--u2026-ink);
+  background:var(--u2026-canvas);
+  overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+}
+body:has(.u2026-page){margin:0;overflow-x:clip}
+#u2026-page{width:auto;max-width:none;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw)}
+#u2026-page{padding-bottom:clamp(24px,3vw,48px)}
+#u2026-page *,#u2026-page *::before,#u2026-page *::after{box-sizing:border-box}
+#u2026-page h1,#u2026-page h2,#u2026-page h3,#u2026-page h4,#u2026-page p,#u2026-page ul,#u2026-page li,#u2026-page figure{margin:0}
+#u2026-page ul{padding:0;list-style:none}
+#u2026-page img{display:block;max-width:100%;height:auto}
+#u2026-page :where(a){color:inherit}
+#u2026-page button{font:inherit}
+
+#u2026-page .u2026-wrap{width:min(var(--u2026-container),100% - 48px);margin-inline:auto}
+#u2026-page .u2026-section{padding:clamp(72px,10vw,160px) 0}
+
+#u2026-page .u2026-h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+#u2026-page .u2026-h3{font-size:clamp(19px,1.8vw,24px);line-height:1.25;letter-spacing:-.02em;font-weight:800}
+#u2026-page .u2026-lede{max-width:64ch;color:var(--u2026-muted);font-size:clamp(15px,1.15vw,17px)}
+#u2026-page .u2026-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--u2026-brand)}
+#u2026-page .u2026-eyebrow::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--u2026-grad)}
+#u2026-page .u2026-eyebrow--onDark{color:#45a5dc}
+#u2026-page .u2026-note{font-size:13.5px;line-height:1.6;color:#8794a8}
+#u2026-page .u2026-inline-link{color:var(--u2026-brand);font-weight:700}
+#u2026-page .u2026-inline-link:hover{color:#2b87bd;text-decoration:underline;text-underline-offset:2px}
+#u2026-page .u2026-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+</style>
+<style>
+/* ===================== components ===================== */
+#u2026-page .u2026-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 27px;border:1px solid transparent;border-radius:999px;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease}
+#u2026-page .u2026-btn--primary{background:var(--u2026-grad);color:#fff;box-shadow:0 16px 34px -16px rgba(69,165,220,.8)}
+#u2026-page .u2026-btn--primary:hover{transform:translateY(-2px);box-shadow:0 22px 40px -18px rgba(69,165,220,.9)}
+#u2026-page .u2026-btn--ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#u2026-page .u2026-btn--ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+#u2026-page .u2026-btn--light{background:#fff;border-color:var(--u2026-line);color:var(--u2026-ink)}
+#u2026-page .u2026-btn--light:hover{border-color:rgba(69,165,220,.4);transform:translateY(-2px);box-shadow:var(--u2026-shadow-sm)}
+#u2026-page .u2026-btn--sm{padding:12px 22px;font-size:14px}
+#u2026-page :where(a,button,input,textarea):focus-visible{outline:2px solid var(--u2026-brand);outline-offset:3px}
+
+/* ---------------------------- HERO (product image left, copy right) */
+#u2026-page .u2026-hero{position:relative;overflow:hidden;padding:clamp(64px,7.4vw,124px) 0 clamp(64px,7.4vw,112px);color:#fff;background-color:#0a1526;background-image:linear-gradient(90deg,rgba(10,21,38,.94) 0%,rgba(10,21,38,.86) 40%,rgba(10,21,38,.6) 74%,rgba(10,21,38,.48) 100%),url("https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/original/image-manager/bgcitynew-1-.png?t=1710268496");background-repeat:no-repeat,no-repeat;background-size:cover,cover;background-position:center,center right}
+#u2026-page .u2026-hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(30px,4vw,64px);align-items:center}
+#u2026-page .u2026-hero-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.06);font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#45a5dc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#u2026-page .u2026-hero-badge-dot{width:8px;height:8px;border-radius:50%;background:var(--u2026-accent);box-shadow:0 0 0 4px rgba(69,165,220,.16)}
+#u2026-page .u2026-hero-title{font-size:clamp(46px,5vw,88px);line-height:1.04;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
+#u2026-page .u2026-hero-accent{color:#45a5dc}
+#u2026-page .u2026-hero-sub{display:block;margin-top:12px;font-size:clamp(20px,2.3vw,31px);line-height:1.2;letter-spacing:-.02em;font-weight:700;color:#45a5dc}
+#u2026-page .u2026-hero-copy{max-width:58ch;color:rgba(255,255,255,.74);font-size:clamp(15px,1.15vw,17px)}
+#u2026-page .u2026-hero-body{display:grid;gap:18px;justify-items:start}
+#u2026-page .u2026-hero-tags{display:flex;flex-wrap:wrap;gap:8px}
+#u2026-page .u2026-hero-tag{padding:7px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.05);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+#u2026-page .u2026-hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+#u2026-page .u2026-hero-media{position:relative;display:flex;justify-content:center;align-items:center;min-width:0}
+/* blue halo behind the product stage */
+#u2026-page .u2026-hero-media::before{content:"";position:absolute;inset:2% -4%;background:radial-gradient(circle at 50% 50%,rgba(69,165,220,.4) 0%,rgba(69,165,220,.1) 46%,transparent 70%);filter:blur(26px);pointer-events:none}
+/* dark "reflective studio" panel: the render carries its own navy background
+   (#06102A) and rim light, so there is no white stage - just a hairline edge
+   and a deep shadow, with the blue halo reading around the panel */
+#u2026-page .u2026-hero-stage{position:relative;z-index:1;width:100%;max-width:620px;margin:0;padding:0;border-radius:20px;overflow:hidden;background:#06102a;border:1px solid rgba(255,255,255,.12);box-shadow:0 46px 86px -44px rgba(0,0,0,.95)}
+#u2026-page .u2026-hero-img{position:relative;z-index:1;width:100%;max-width:none;border-radius:0}
+@media (min-width:1081px){
+  /* slight bleed toward the right gutter so the product stage sits on the page edge */
+  #u2026-page .u2026-hero-stage{width:106%;max-width:none;margin-left:0;margin-right:-3%}
+}
+</style>
+<style>
+/* ---------------------------- Tables */
+#u2026-page .u2026-table-card{border:1px solid var(--u2026-line);border-radius:var(--u2026-radius);background:#fff;box-shadow:var(--u2026-shadow-sm);overflow:hidden}
+#u2026-page .u2026-table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#u2026-page .u2026-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.5}
+#u2026-page .u2026-table th{padding:14px 20px;background:#f7f9fd;border-bottom:1px solid var(--u2026-line);font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--u2026-muted);white-space:nowrap}
+#u2026-page .u2026-table td{padding:14px 20px;border-bottom:1px solid #eef2f8;vertical-align:middle}
+#u2026-page .u2026-table tbody tr{transition:background .16s ease}
+#u2026-page .u2026-table tbody tr:hover{background:#f8fbff}
+#u2026-page .u2026-table tbody tr:last-child td{border-bottom:0}
+#u2026-page .u2026-sku{font-weight:700;letter-spacing:-.01em;color:var(--u2026-ink);white-space:nowrap}
+#u2026-page .u2026-dim{font-weight:700;color:var(--u2026-ink-soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+#u2026-page .u2026-desc{color:var(--u2026-muted)}
+#u2026-page .u2026-rowlink{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--u2026-brand);white-space:nowrap}
+#u2026-page .u2026-rowlink::after{content:"\2192";font-size:14px;transition:transform .18s ease}
+#u2026-page .u2026-rowlink:hover{color:#2b87bd}
+#u2026-page .u2026-rowlink:hover::after{transform:translateX(3px)}
+#u2026-page .u2026-table--models{min-width:760px}
+#u2026-page .u2026-table--models th:last-child,#u2026-page .u2026-table--models td:last-child{text-align:right;padding-right:24px}
+#u2026-page .u2026-table--spec td:first-child{width:38%;font-weight:700;color:var(--u2026-ink-soft)}
+#u2026-page .u2026-table--spec td:last-child{color:var(--u2026-muted)}
+
+/* ---------------------------- Section shells (intro + spec tables) */
+#u2026-page .u2026-block{padding:clamp(58px,7.5vw,120px) 0;background:#fff;border-block:1px solid var(--u2026-line)}
+#u2026-page .u2026-block--tint{background:var(--u2026-canvas)}
+#u2026-page .u2026-block + .u2026-block{border-top:0}
+#u2026-page .u2026-block-head{display:grid;gap:12px;max-width:840px;margin-bottom:clamp(24px,3vw,38px)}
+#u2026-page .u2026-block-head--split{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;max-width:none}
+#u2026-page .u2026-block-foot{margin-top:18px}
+
+/* ---------------------------- CTA banner (installation) */
+#u2026-page .u2026-ctaband{position:relative;padding:clamp(30px,4vw,52px) 0;background:linear-gradient(100deg,#e7f3fc 0%,#f3f9fe 52%,#eaf2fb 100%);border-block:1px solid #dae8f6}
+#u2026-page .u2026-ctaband-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,44px)}
+#u2026-page .u2026-ctaband-copy{display:grid;gap:8px}
+#u2026-page .u2026-ctaband-title{font-size:clamp(20px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em;font-weight:800}
+#u2026-page .u2026-ctaband-text{max-width:66ch;color:#40506b;font-size:15.5px}
+#u2026-page .u2026-ctaband .u2026-btn{white-space:nowrap}
+</style>
+<style>
+/* ---------------------------- Product grid (the 13 real UXR listings) */
+#u2026-page .u2026-shop{padding:clamp(58px,7.5vw,120px) 0;background:var(--u2026-canvas)}
+#u2026-page .u2026-shop-head{display:grid;gap:12px;max-width:820px;margin-bottom:clamp(26px,3vw,40px)}
+#u2026-page .u2026-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#u2026-page .u2026-card{display:flex;flex-direction:column;border:1px solid var(--u2026-line);border-radius:var(--u2026-radius);background:#fff;overflow:hidden;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#u2026-page .u2026-card:hover{transform:translateY(-4px);border-color:rgba(69,165,220,.45);box-shadow:var(--u2026-shadow)}
+#u2026-page .u2026-card-media{position:relative;display:grid;place-items:center;padding:18px 18px 14px;background:#fff}
+#u2026-page .u2026-card-media img{width:100%;height:196px;object-fit:contain;transition:transform .35s ease}
+#u2026-page .u2026-card:hover .u2026-card-media img{transform:scale(1.045)}
+#u2026-page .u2026-card-brand{position:absolute;top:12px;left:12px;padding:4px 9px;border-radius:6px;background:#eef4fb;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#3d6b8d}
+#u2026-page .u2026-card-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:6px 18px 18px}
+#u2026-page .u2026-card-title{font-size:15px;font-weight:700;line-height:1.38;letter-spacing:-.01em}
+#u2026-page .u2026-card-title a{transition:color .16s ease}
+#u2026-page .u2026-card-title a:hover{color:var(--u2026-brand)}
+#u2026-page .u2026-card-meta{display:flex;flex-wrap:wrap;gap:6px}
+#u2026-page .u2026-card-meta span{padding:4px 9px;border-radius:999px;background:#f2f6fc;font-size:11.5px;font-weight:700;color:#4a5a75;font-variant-numeric:tabular-nums}
+#u2026-page .u2026-card-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:10px;border-top:1px solid #f1f5fa;font-size:12px;font-weight:700}
+#u2026-page .u2026-card-view{display:inline-flex;align-items:center;gap:6px;color:var(--u2026-brand)}
+#u2026-page .u2026-card-view::after{content:"\2192";font-size:14px;transition:transform .18s ease}
+#u2026-page .u2026-card:hover .u2026-card-view::after{transform:translateX(3px)}
+#u2026-page .u2026-card-wish{display:inline-flex;align-items:center;gap:5px;color:#8794a8;transition:color .16s ease}
+#u2026-page .u2026-card-wish:hover{color:#e5484d}
+#u2026-page .u2026-card-wish svg{width:13px;height:13px}
+#u2026-page .u2026-shop-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px;margin-top:clamp(26px,3vw,38px)}
+
+/* ---------------------------- Bottom CTA band */
+#u2026-page .u2026-band{position:relative;overflow:hidden;padding:clamp(60px,8vw,124px) 0;color:#fff;text-align:center;background:radial-gradient(120% 120% at 50% 0%,#152a4d 0%,#0b1526 48%,#070d18 100%)}
+#u2026-page .u2026-band::before{content:"";position:absolute;top:-220px;left:50%;width:620px;height:620px;margin-left:-310px;border-radius:50%;background:radial-gradient(circle,rgba(69,165,220,.3),transparent 62%);filter:blur(24px);pointer-events:none}
+#u2026-page .u2026-band-inner{position:relative;display:grid;justify-items:center;gap:14px;max-width:920px;margin-inline:auto}
+#u2026-page .u2026-band-text{max-width:64ch;color:rgba(255,255,255,.72);font-size:clamp(15px,1.2vw,17px)}
+#u2026-page .u2026-band-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:12px}
+#u2026-page .u2026-band-secondary{margin-top:6px;font-size:14px;color:rgba(255,255,255,.6)}
+#u2026-page .u2026-band-secondary a{color:#45a5dc;font-weight:700;border-bottom:1px solid rgba(69,165,220,.45);padding-bottom:1px;transition:border-color .16s ease,color .16s ease}
+#u2026-page .u2026-band-secondary a:hover{color:#7dc2e8;border-color:#7dc2e8}
+</style>
+<style>
+/* ---------------------------- Responsive */
+@media (max-width:1240px){
+  #u2026-page .u2026-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:1080px){
+  #u2026-page .u2026-hero-grid{grid-template-columns:1fr;gap:clamp(24px,4vw,40px)}
+  /* stacked: keep the rack photo on top of the copy */
+  #u2026-page .u2026-hero-media{order:-1;max-width:560px;margin-inline:auto;width:100%}
+  #u2026-page .u2026-hero-stage{width:100%;max-width:520px;margin:0 auto}
+  #u2026-page .u2026-block-head--split{grid-template-columns:1fr;align-items:start}
+  #u2026-page .u2026-ctaband-inner{grid-template-columns:1fr;justify-items:start}
+  #u2026-page .u2026-ctaband .u2026-btn{width:100%;max-width:340px}
+}
+@media (max-width:1000px){
+  /* the description column only restates height/width/depth - drop it before
+     the table has to scroll horizontally */
+  #u2026-page .u2026-table--models th:nth-child(5),
+  #u2026-page .u2026-table--models td.u2026-cell-desc{display:none}
+  #u2026-page .u2026-table--models{min-width:640px}
+}
+@media (max-width:900px){
+  #u2026-page .u2026-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  #u2026-page .u2026-wrap{width:min(var(--u2026-container),100% - 36px)}
+  #u2026-page .u2026-hero{padding-top:clamp(48px,10vw,72px);padding-bottom:clamp(48px,10vw,72px)}
+  #u2026-page .u2026-block,#u2026-page .u2026-shop{padding-top:clamp(44px,9vw,64px);padding-bottom:clamp(44px,9vw,64px)}
+  #u2026-page .u2026-hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:360px;margin-top:10px}
+  #u2026-page .u2026-hero-actions .u2026-btn{width:100%;padding:13px 12px;font-size:13.5px}
+  #u2026-page .u2026-band-actions{width:100%;max-width:360px}
+  #u2026-page .u2026-band-actions .u2026-btn{width:100%}
+  /* 12-model table becomes a stack of size cards */
+  #u2026-page .u2026-table-card--models{border:0;background:transparent;box-shadow:none;border-radius:0}
+  #u2026-page .u2026-table-scroll--models{overflow:visible}
+  #u2026-page .u2026-table--models{min-width:0;display:block}
+  #u2026-page .u2026-table--models thead{display:none}
+  #u2026-page .u2026-table--models tbody{display:block}
+  #u2026-page .u2026-table--models tr{display:block;margin-bottom:12px;padding:14px 16px;border:1px solid var(--u2026-line);border-radius:14px;background:#fff;box-shadow:var(--u2026-shadow-sm)}
+  #u2026-page .u2026-table--models td{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:5px 0;border:0;vertical-align:baseline}
+  #u2026-page .u2026-table--models td::before{content:attr(data-label);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8794a8}
+  #u2026-page .u2026-table--models td.u2026-cell-sku{padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid #eef2f8;font-size:16px}
+  #u2026-page .u2026-table--models td.u2026-cell-sku::before{display:none}
+  #u2026-page .u2026-table--models td.u2026-cell-desc{display:none}
+  #u2026-page .u2026-table--models td.u2026-cell-link{justify-content:flex-start;padding-top:12px;margin-top:4px;border-top:1px solid #eef2f8;text-align:left;padding-right:0}
+  #u2026-page .u2026-table--models td.u2026-cell-link::before{display:none}
+  #u2026-page .u2026-rowlink{font-size:13.5px}
+  /* spec tables stay 2-up but tighten */
+  #u2026-page .u2026-table--spec{font-size:13.5px}
+  #u2026-page .u2026-table--spec th,#u2026-page .u2026-table--spec td{padding:12px 14px}
+  #u2026-page .u2026-table--spec td:first-child{width:42%}
+  #u2026-page .u2026-card-media img{height:170px}
+}
+@media (max-width:620px){
+  #u2026-page .u2026-grid{grid-template-columns:1fr}
+  #u2026-page .u2026-card-media img{height:200px}
+  #u2026-page .u2026-table--spec{display:block}
+  #u2026-page .u2026-table--spec thead{display:none}
+  #u2026-page .u2026-table--spec tbody,#u2026-page .u2026-table--spec tr{display:block}
+  #u2026-page .u2026-table--spec tr{padding:12px 0;border-bottom:1px solid #eef2f8}
+  #u2026-page .u2026-table--spec td{display:block;padding:0;border-bottom:0}
+  #u2026-page .u2026-table--spec td:first-child{width:auto;padding-bottom:4px}
+  #u2026-page .u2026-table--spec td:last-child{font-size:13.5px}
+  #u2026-page .u2026-table--spec tr:last-child{border-bottom:0;padding-bottom:0}
+}
+@media (max-width:440px){
+  #u2026-page .u2026-hero-actions{grid-template-columns:1fr;max-width:260px}
+  #u2026-page .u2026-hero-actions .u2026-btn{padding:13px 18px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  #u2026-page *,#u2026-page *::before,#u2026-page *::after{transition:none!important;animation:none!important}
+}
+</style>
+<style>
+/* Store theme cleanup: hide the duplicate page heading / breadcrumbs that
+   BigCommerce renders above web-content pages (same overrides as the
+   homepage template). */
+.page-heading{display:none}
+.breadcrumb-wrapper{display:none}
+.page-full-width .page-container{display:none}
+.halo-bottomHeader{background:#222f3e !important}
+</style>
+
+<div id="u2026-page" class="u2026-page">
+
+<!-- ============================================================ SECTION 1
+     HERO — product image left, copy right -->
+<section class="u2026-hero">
+  <div class="u2026-wrap">
+    <div class="u2026-hero-grid">
+
+      <div class="u2026-hero-body">
+        <span class="u2026-hero-badge"><span class="u2026-hero-badge-dot" aria-hidden="true"></span>UXR Series &middot; In Stock</span>
+        <h1 class="u2026-hero-title">UXR <span class="u2026-hero-accent">Server Racks</span><span class="u2026-hero-sub">Built for performance and reliability</span></h1>
+        <p class="u2026-hero-copy">Engineered for critical equipment &mdash; high-grade steel, adjustable shelves and cable management that keep every cabinet cool, stable and organized.</p>
+        <ul class="u2026-hero-tags">
+          <li class="u2026-hero-tag">42U &middot; 45U &middot; 48U &middot; 52U</li>
+          <li class="u2026-hero-tag">24" &amp; 30" wide</li>
+          <li class="u2026-hero-tag">43" &amp; 48" deep</li>
+        </ul>
+        <div class="u2026-hero-actions">
+          <a class="u2026-btn u2026-btn--primary" href="#uxr-catalog">Shop All UXR Racks</a>
+          <a class="u2026-btn u2026-btn--ghost" href="#talk-to-sales">Request a Bulk Quote</a>
+        </div>
+      </div>
+
+      <div class="u2026-hero-media">
+        <!-- Review build: loads the PNG from this folder. For production, upload
+             it to the store image manager and point src at data-prod-src. -->
+        <figure class="u2026-hero-stage">
+          <img class="u2026-hero-img" width="1536" height="1024" fetchpriority="high" decoding="async"
+               src="Three%20Black%20Rack%20Cabinets%20in%20Reflective%20Studio.png"
+               data-prod-src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/original/image-manager/Three%20Black%20Rack%20Cabinets%20in%20Reflective%20Studio.png"
+               alt="Three black UXR server rack cabinets lit in a reflective studio">
+        </figure>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ============================================================ SECTION 2
+     RACK MODELS & DIMENSIONS — same 12 SKUs as today, labor-rate columns
+     removed and "View product" links added. Rack prices stay on the
+     individual product pages / grid. -->
+<section class="u2026-block" id="uxr-models">
+  <div class="u2026-wrap">
+
+    <div class="u2026-block-head">
+      <span class="u2026-eyebrow">Sizes &amp; SKUs</span>
+      <h2 class="u2026-h2">Rack Models &amp; Dimensions</h2>
+      <p class="u2026-lede">Twelve standard configurations on 19" EIA square-hole rails. Rack pricing lives on each product page; labor rates are on the <a class="u2026-inline-link" href="https://unixsurplus.com/rack-installation-services/">Rack Installation Services</a> page.</p>
+    </div>
+
+    <!-- Link status (checked against the live store):
+         · 10 rows resolve to live product pages.
+         · UXR-42u-24w-43d and UXR-45u-24w-48d have no published product page
+           (the slugs the current page uses, /new-42u-24-width-43-depth-server-rack/
+           and /new-45u-24-width-48-depth-server-rack/, both return 404), so those
+           two rows link to the store search with a "Check availability" label.
+           Swap back to "View product" as soon as the listings go live. -->
+    <div class="u2026-table-card u2026-table-card--models">
+      <div class="u2026-table-scroll u2026-table-scroll--models">
+        <table class="u2026-table u2026-table--models">
+          <caption class="u2026-sr-only">UXR server rack models with height, width, depth, description and a link to each product page.</caption>
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Height</th>
+              <th scope="col">Width</th>
+              <th scope="col">Depth</th>
+              <th scope="col">Description</th>
+              <th scope="col">Product</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-42u-24w-43d</span></td>
+              <td data-label="Height"><span class="u2026-dim">42U</span></td>
+              <td data-label="Width"><span class="u2026-dim">24"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">43"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">42U rack, 24" wide, 43" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/search.php?search_query=UXR-42u-24w-43d">Check availability</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-42u-30w-43d</span></td>
+              <td data-label="Height"><span class="u2026-dim">42U</span></td>
+              <td data-label="Width"><span class="u2026-dim">30"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">43"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">42U rack, 30" wide, 43" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/UXR-42u-30w-43d-NEW/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-42u-24w-48d</span></td>
+              <td data-label="Height"><span class="u2026-dim">42U</span></td>
+              <td data-label="Width"><span class="u2026-dim">24"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">48"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">42U rack, 24" wide, 48" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-42u-24-width-48-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-42u-30w-48d</span></td>
+              <td data-label="Height"><span class="u2026-dim">42U</span></td>
+              <td data-label="Width"><span class="u2026-dim">30"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">48"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">42U rack, 30" wide, 48" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-42u-30-width-48-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-45u-24w-43d</span></td>
+              <td data-label="Height"><span class="u2026-dim">45U</span></td>
+              <td data-label="Width"><span class="u2026-dim">24"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">43"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">45U rack, 24" wide, 43" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-45u-24-width-43-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-45u-30w-43d</span></td>
+              <td data-label="Height"><span class="u2026-dim">45U</span></td>
+              <td data-label="Width"><span class="u2026-dim">30"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">43"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">45U rack, 30" wide, 43" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-45u-30-width-43-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-45u-24w-48d</span></td>
+              <td data-label="Height"><span class="u2026-dim">45U</span></td>
+              <td data-label="Width"><span class="u2026-dim">24"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">48"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">45U rack, 24" wide, 48" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/search.php?search_query=UXR-45u-24w-48d">Check availability</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-45u-30w-48d</span></td>
+              <td data-label="Height"><span class="u2026-dim">45U</span></td>
+              <td data-label="Width"><span class="u2026-dim">30"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">48"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">45U rack, 30" wide, 48" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-45u-30-width-48-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-48u-24w-43d</span></td>
+              <td data-label="Height"><span class="u2026-dim">48U</span></td>
+              <td data-label="Width"><span class="u2026-dim">24"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">43"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">48U rack, 24" wide, 43" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-48u-24-width-43-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-48u-30w-43d</span></td>
+              <td data-label="Height"><span class="u2026-dim">48U</span></td>
+              <td data-label="Width"><span class="u2026-dim">30"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">43"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">48U rack, 30" wide, 43" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-48u-30-width-43-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-48u-24w-48d</span></td>
+              <td data-label="Height"><span class="u2026-dim">48U</span></td>
+              <td data-label="Width"><span class="u2026-dim">24"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">48"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">48U rack, 24" wide, 48" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-48u-24-width-48-depth-server-rack/">View product</a></td>
+            </tr>
+            <tr>
+              <td class="u2026-cell-sku" data-label="SKU"><span class="u2026-sku">UXR-48u-30w-48d</span></td>
+              <td data-label="Height"><span class="u2026-dim">48U</span></td>
+              <td data-label="Width"><span class="u2026-dim">30"</span></td>
+              <td data-label="Depth"><span class="u2026-dim">48"</span></td>
+              <td class="u2026-cell-desc" data-label="Description"><span class="u2026-desc">48U rack, 30" wide, 48" deep</span></td>
+              <td class="u2026-cell-link" data-label="Product"><a class="u2026-rowlink" href="https://unixsurplus.com/new-48u-30-width-48-depth-server-rack/">View product</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="u2026-note u2026-block-foot">Also available: <strong>52U</strong> heights and a <strong>52U split rack</strong> &mdash; both live in the product grid below. Need a size that is not listed? Call <a class="u2026-inline-link" href="tel:8778649123">877-864-9123</a> for custom configurations.</p>
+
+  </div>
+</section>
+
+<!-- ============================================================ SECTION 3
+     INSTALLATION CTA BANNER — replaces the Services rows / labor-rate
+     columns that used to sit in the SKU table. -->
+<section class="u2026-ctaband" id="installation-cta">
+  <div class="u2026-wrap">
+    <div class="u2026-ctaband-inner">
+      <div class="u2026-ctaband-copy">
+        <h2 class="u2026-ctaband-title">Need these racks installed?</h2>
+        <p class="u2026-ctaband-text">Floor planning, place &amp; anchor, rack &amp; stack, seismic drawings and PDU services &mdash; with transparent per-rack labor rates.</p>
+      </div>
+      <!-- TO CONFIRM BEFORE PUBLISH: final slug of the installation landing page -->
+      <a class="u2026-btn u2026-btn--primary" href="https://unixsurplus.com/rack-installation-services/">View Rack Installation Services &amp; Pricing</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ SECTION 4
+     RACK TYPES -->
+<section class="u2026-block" id="rack-types">
+  <div class="u2026-wrap">
+    <div class="u2026-block-head">
+      <span class="u2026-eyebrow">Rack Styles</span>
+      <h2 class="u2026-h2">Rack Types</h2>
+      <p class="u2026-lede">From bolted four-post frames to short-depth wall cabinets &mdash; all built for standard 19" equipment.</p>
+    </div>
+
+    <div class="u2026-table-card">
+      <table class="u2026-table u2026-table--spec">
+        <caption class="u2026-sr-only">UXR rack types and their descriptions.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Rack type</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Four Post Fixed Rack</td>
+            <td>Bolted to the floor; supports standard square-hole server mounts.</td>
+          </tr>
+          <tr>
+            <td>Welded Racks</td>
+            <td>Welded frame for extra strength when shipping with equipment loads over 1,000 lbs of configured rack mount.</td>
+          </tr>
+          <tr>
+            <td>Telco Rack</td>
+            <td>Free-standing, supports center-mount equipment (not full depth). Quoted custom.</td>
+          </tr>
+          <tr>
+            <td>Wall Rack</td>
+            <td>6U short-depth rack with filter fan, for NVR or secure equipment mounted to walls.</td>
+          </tr>
+          <tr>
+            <td>1/2 Rack (24U &times; 600 &times; 1070)</td>
+            <td>Short 24U rack, 600&nbsp;mm wide &times; 1070&nbsp;mm deep, for office labs and smaller applications.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SECTION 5
+     COOLING -->
+<section class="u2026-block u2026-block--tint" id="cooling">
+  <div class="u2026-wrap">
+    <div class="u2026-block-head">
+      <span class="u2026-eyebrow">Thermal</span>
+      <h2 class="u2026-h2">Cooling</h2>
+      <p class="u2026-lede">Rear-door and top-exhaust options keep dense compute loaded without pushing heat back into the room.</p>
+    </div>
+
+    <div class="u2026-table-card">
+      <table class="u2026-table u2026-table--spec">
+        <caption class="u2026-sr-only">UXR cooling options and their descriptions.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Rear Door 45 KVA</td>
+            <td>45U rack radiator and fans for rear-door cooling.</td>
+          </tr>
+          <tr>
+            <td>Rear Door 30 KVA</td>
+            <td>Rear-door cooling for lower heat loads. <!-- TO CONFIRM: final one-line description for the 30 KVA unit --></td>
+          </tr>
+          <tr>
+            <td>Top Exhaust Fan</td>
+            <td>240V 1-phase exhaust fan in 10" and 8" duct. Pulls hot air from the rear door into a data center duct; hung by wire or mounted on top of the rack.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SECTION 6
+     OPTIONS &amp; ACCESSORIES -->
+<section class="u2026-block" id="options">
+  <div class="u2026-wrap">
+    <div class="u2026-block-head">
+      <span class="u2026-eyebrow">Configure</span>
+      <h2 class="u2026-h2">Options &amp; Accessories</h2>
+      <p class="u2026-lede">Anchoring, airflow, cable management and security &mdash; ask your rep to bundle these with the rack quote.</p>
+    </div>
+
+    <div class="u2026-table-card">
+      <table class="u2026-table u2026-table--spec">
+        <caption class="u2026-sr-only">UXR rack options and accessories with descriptions.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Option</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Anchor Plate</td>
+            <td>Seismic anchor plate for bolting a wheeled rack to the floor; typically two plates per 48U.</td>
+          </tr>
+          <tr>
+            <td>Through-Hole Side Door Panels</td>
+            <td>Route cable left and right while maintaining airflow in each cabinet.</td>
+          </tr>
+          <tr>
+            <td>Second PDU Mounts</td>
+            <td>Add up to 8 PDUs or vertical routing channels for extra PDU spacing.</td>
+          </tr>
+          <tr>
+            <td>Combination Door Locks</td>
+            <td>Combination code plus key for additional security.</td>
+          </tr>
+          <tr>
+            <td>Fingerprint Locks</td>
+            <td>Fingerprint access to cabinets.</td>
+          </tr>
+          <tr>
+            <td>Nuts and Screws &ndash; M6 (50 pack)</td>
+            <td>Mount non-square-hole equipment, switches, etc. Standard metric.</td>
+          </tr>
+          <tr>
+            <td>1U Snap Blanking Panels</td>
+            <td>Snap in to maintain airflow around unused rack space.</td>
+          </tr>
+          <tr>
+            <td>Horizontal 1U Cable Management</td>
+            <td>Run cables east&ndash;west above or below each switch.</td>
+          </tr>
+          <tr>
+            <td>Horizontal 2U Cable Management</td>
+            <td>For thicker 100G/400G DAC cables, east&ndash;west, above or below each switch.</td>
+          </tr>
+          <tr>
+            <td>1U Shelf</td>
+            <td>Mount a heavy server or deskside machine in a rack.</td>
+          </tr>
+          <tr>
+            <td>2U L Brackets</td>
+            <td>Full-depth mount for most 2&ndash;4U servers or desktops; slight height addition due to thickness.</td>
+          </tr>
+          <tr>
+            <td>1U L Brackets</td>
+            <td>Support for lighter front-mount items like switches that might droop.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="u2026-note u2026-block-foot">PDUs available &mdash; repurposed, individually load-tested, programmed to spec. See <a class="u2026-inline-link" href="https://unixsurplus.com/rack-installation-services/">Rack Installation Services</a> for details.</p>
+  </div>
+</section>
+
+
+
+<!-- ============================================================ SECTION 7
+     PRODUCT GRID — the real UXR catalog (13 listings, 42U through 52U,
+     including the 52U split rack). Static markup mirroring the store cards:
+     product URL, image, size chips, View product + Wishlist.
+     Quick view / Compare are theme controls and come back automatically if
+     this block is swapped for the BigCommerce category grid. -->
+<section class="u2026-shop" id="uxr-catalog">
+  <div class="u2026-wrap">
+
+    <div class="u2026-shop-head">
+      <span class="u2026-eyebrow">Catalog</span>
+      <h2 class="u2026-h2">Shop UXR Server Racks</h2>
+      <p class="u2026-lede">Thirteen in-stock configurations, 42U through 52U &mdash; pricing on each product page.</p>
+    </div>
+
+    <div class="u2026-grid">
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/uxr-uxr-42u-1070-new-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4990/20508/UXR-42U-1070-NEW_-1000px-06__04224.1740780794.png?c=2"
+                 alt="UXR 42U server rack with side panels, wheels and locking doors">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/uxr-uxr-42u-1070-new-server-rack/">New 42U Server Rack Side Panels Wheels Locking Doors w/ Key 36" Adjustable Depth</a></h3>
+          <div class="u2026-card-meta"><span>42U</span><span>36" adj. depth</span><span>Locking doors</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/uxr-uxr-42u-1070-new-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4990"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-52u-24-width-48-depth-split-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4879/19811/1729794912.1280.1280__25490.1729795604.jpg?c=2"
+                 alt="UXR 52U 24 inch wide 48 inch deep split server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-52u-24-width-48-depth-split-server-rack/">New 52U 24" Width 48" Depth Split Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>52U</span><span>24" wide</span><span>48" deep</span><span>Split</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-52u-24-width-48-depth-split-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4879"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-52u-24-width-48-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4878/19810/1729793927.1280.1280__16065.1729794377.1280.1280__14797.1729794912.jpg?c=2"
+                 alt="UXR 52U 24 inch wide 48 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-52u-24-width-48-depth-server-rack/">New 52U 24" Width 48" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>52U</span><span>24" wide</span><span>48" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-52u-24-width-48-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4878"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-48u-30-width-48-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4877/19809/1729793927.1280.1280__16065.1729794377.jpg?c=2"
+                 alt="UXR 48U 30 inch wide 48 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-48u-30-width-48-depth-server-rack/">New 48U 30" Width 48" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>48U</span><span>30" wide</span><span>48" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-48u-30-width-48-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4877"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-48u-24-width-48-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4876/19808/UXR-48u-24w-43d-NEW_server_rack_front__78507.1729792715.1280.1280__53369.1729793403.1280.1280__67030.1729793927.jpg?c=2"
+                 alt="UXR 48U 24 inch wide 48 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-48u-24-width-48-depth-server-rack/">New 48U 24" Width 48" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>48U</span><span>24" wide</span><span>48" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-48u-24-width-48-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4876"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-48u-30-width-43-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4875/19807/UXR-48u-24w-43d-NEW_server_rack_front__78507.1729792715.1280.1280__53369.1729793403.jpg?c=2"
+                 alt="UXR 48U 30 inch wide 43 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-48u-30-width-43-depth-server-rack/">New 48U 30" Width 43" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>48U</span><span>30" wide</span><span>43" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-48u-30-width-43-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4875"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-48u-24-width-43-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4874/19806/UXR-48u-24w-43d-NEW_server_rack_front__78507.1729792715.jpg?c=2"
+                 alt="UXR 48U 24 inch wide 43 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-48u-24-width-43-depth-server-rack/">New 48U 24" Width 43" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>48U</span><span>24" wide</span><span>43" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-48u-24-width-43-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4874"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-45u-30-width-48-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4873/19804/1729791107.1280.1280__11607.1729791607.jpg?c=2"
+                 alt="UXR 45U 30 inch wide 48 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-45u-30-width-48-depth-server-rack/">New 45U 30" Width 48" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>45U</span><span>30" wide</span><span>48" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-45u-30-width-48-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4873"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-45u-30-width-43-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4871/19802/UXR-45u-24w-43d-NEW_server_rack_front__10676.1729789404.1280.1280__23155.1729790255.jpg?c=2"
+                 alt="UXR 45U 30 inch wide 43 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-45u-30-width-43-depth-server-rack/">New 45U 30" Width 43" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>45U</span><span>30" wide</span><span>43" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-45u-30-width-43-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4871"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-45u-24-width-43-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4870/19801/UXR-45u-24w-43d-NEW_server_rack_front__10676.1729789404.jpg?c=2"
+                 alt="UXR 45U 24 inch wide 43 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-45u-24-width-43-depth-server-rack/">New 45U 24" Width 43" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>45U</span><span>24" wide</span><span>43" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-45u-24-width-43-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4870"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-42u-30-width-48-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4869/19799/1729731383.1280.1280__42291.1729732141.jpg?c=2"
+                 alt="UXR 42U 30 inch wide 48 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-42u-30-width-48-depth-server-rack/">New 42U 30" Width 48" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>42U</span><span>30" wide</span><span>48" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-42u-30-width-48-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4869"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/new-42u-24-width-48-depth-server-rack/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4868/19798/UXR-42u-24w-43d-NEW_front__63809.1729728080.1280.1280__75162.1729730553.1280.1280__90458.1729731383.jpg?c=2"
+                 alt="UXR 42U 24 inch wide 48 inch deep server rack">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/new-42u-24-width-48-depth-server-rack/">New 42U 24" Width 48" Depth Server Rack</a></h3>
+          <div class="u2026-card-meta"><span>42U</span><span>24" wide</span><span>48" deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/new-42u-24-width-48-depth-server-rack/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4868"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u2026-card">
+        <div class="u2026-card-media">
+          <span class="u2026-card-brand">UXR</span>
+          <a href="https://unixsurplus.com/UXR-42u-30w-43d-NEW/" tabindex="-1" aria-hidden="true">
+            <img width="390" height="485" loading="lazy" decoding="async"
+                 src="https://cdn11.bigcommerce.com/s-vsgqhdo3pb/images/stencil/390x485/products/4867/19797/UXR-42u-24w-43d-NEW_front__63809.1729728080.1280.1280__75162.1729730553.jpg?c=2"
+                 alt="UXR 42U server rack 19 inch cabinet enclosure 750 x 1070 mm">
+          </a>
+        </div>
+        <div class="u2026-card-body">
+          <h3 class="u2026-card-title"><a href="https://unixsurplus.com/UXR-42u-30w-43d-NEW/">New 42U Server Rack 19" Cabinet Enclosure 750x1070mm</a></h3>
+          <div class="u2026-card-meta"><span>42U</span><span>750 mm wide</span><span>1070 mm deep</span></div>
+          <div class="u2026-card-foot">
+            <a class="u2026-card-view" href="https://unixsurplus.com/UXR-42u-30w-43d-NEW/">View product</a>
+            <a class="u2026-card-wish" href="https://unixsurplus.com/wishlist.php?action=add&amp;product_id=4867"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13.4S2.2 9.9 2.2 6.4A2.9 2.9 0 0 1 8 5.1a2.9 2.9 0 0 1 5.8 1.3c0 3.5-5.8 7-5.8 7z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Wishlist</a>
+          </div>
+        </div>
+      </article>
+
+    </div><!-- /.u2026-grid -->
+
+    <div class="u2026-shop-foot">
+      <a class="u2026-btn u2026-btn--primary" href="https://unixsurplus.com/uxr-server-racks/" target="_blank" rel="noopener">Browse the Full Category</a>
+      <a class="u2026-btn u2026-btn--light" href="https://unixsurplus.com/contact-us/" target="_blank" rel="noopener">Ask About Availability</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================ SECTION 8
+     BOTTOM CTA -->
+<section class="u2026-band" id="talk-to-sales">
+  <div class="u2026-wrap">
+    <div class="u2026-band-inner">
+      <span class="u2026-eyebrow u2026-eyebrow--onDark">Bulk &amp; Custom</span>
+      <h2 class="u2026-h2">Buying in volume or need a custom configuration?</h2>
+      <p class="u2026-band-text">Our sales team quotes bulk rack orders, custom sizes and full rack + install packages.</p>
+      <div class="u2026-band-actions">
+        <a class="u2026-btn u2026-btn--primary" href="https://unixsurplus.com/contact-us/" target="_blank" rel="noopener">Talk to Sales</a>
+        <a class="u2026-btn u2026-btn--ghost" href="tel:8778649123">877-864-9123</a>
+      </div>
+      <p class="u2026-band-secondary">Looking for installation pricing? <a href="https://unixsurplus.com/rack-installation-services/">Rack Installation Services &rarr;</a></p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.u2026-page -->
+
+<script>
+/* ---- Smooth scroll for in-page anchors (hero CTAs), offset for the
+   sticky store header so the section heading is not hidden. ---- */
+(function () {
+  'use strict';
+  var offset = 84;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('#u2026-page a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var id = this.getAttribute('href').slice(1);
+      var target = id && document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      if (reduced) {
+        target.scrollIntoView();
+        return;
+      }
+      window.scrollTo({
+        top: target.getBoundingClientRect().top + window.pageYOffset - offset,
+        behavior: 'smooth'
+      });
+    });
+  });
+})();
+</script>
+
+<!-- ------------------------------------------------------------------------
+     LOCAL PREVIEW HELPER (mockup only)
+     The four cross-page links above point at the production slug
+     /rack-installation-services/. When this block is opened straight from
+     disk (file://) that URL 404s against the live store, so the sibling
+     mockup could not be reviewed. This rewrites those links to the sibling
+     file ONLY under file:// - over http/https it exits immediately.
+     Remove this block (or leave it, it is inert) before going live.
+     ------------------------------------------------------------------------ -->
+<script>
+(function () {
+  'use strict';
+  if (location.protocol !== 'file:') return;
+
+  var preview = {
+    'https://unixsurplus.com/rack-installation-services/': 'unixsurplus-rack-installation-services-2026.html'
+  };
+
+  var links = document.querySelectorAll('#u2026-page a[href]');
+  for (var i = 0; i < links.length; i++) {
+    var href = links[i].getAttribute('href');
+    if (preview[href]) { links[i].setAttribute('href', preview[href]); }
+  }
+})();
+</script>
+
+
