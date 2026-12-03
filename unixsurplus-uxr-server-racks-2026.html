@@ -185,13 +185,11 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
 #u2026-page .u2026-block-head--split{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:20px;max-width:none}
 #u2026-page .u2026-block-foot{margin-top:18px}
 
-/* ---------------------------- CTA banner (installation) */
-#u2026-page .u2026-ctaband{position:relative;padding:clamp(30px,4vw,52px) 0;background:linear-gradient(100deg,#e7f3fc 0%,#f3f9fe 52%,#eaf2fb 100%);border-block:1px solid #dae8f6}
-#u2026-page .u2026-ctaband-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,3vw,44px)}
-#u2026-page .u2026-ctaband-copy{display:grid;gap:8px}
-#u2026-page .u2026-ctaband-title{font-size:clamp(20px,2.2vw,28px);line-height:1.2;letter-spacing:-.02em;font-weight:800}
-#u2026-page .u2026-ctaband-text{max-width:66ch;color:#40506b;font-size:15.5px}
-#u2026-page .u2026-ctaband .u2026-btn{white-space:nowrap}
+/* ---------------------------- Installation CTA band (mid-page)
+   Same dark treatment as the "Bulk & Custom" band in SECTION 8, only with
+   tighter vertical padding because it sits between two content sections.
+   Declared with two classes so it wins over .u2026-band regardless of order. */
+#u2026-page .u2026-band.u2026-band--tight{padding:clamp(52px,6vw,88px) 0}
 </style>
 <style>
 /* ---------------------------- Product grid (the 13 real UXR listings) */
@@ -240,8 +238,7 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
   #u2026-page .u2026-hero-media{order:-1;max-width:560px;margin-inline:auto;width:100%}
   #u2026-page .u2026-hero-stage{width:100%;max-width:520px;margin:0 auto}
   #u2026-page .u2026-block-head--split{grid-template-columns:1fr;align-items:start}
-  #u2026-page .u2026-ctaband-inner{grid-template-columns:1fr;justify-items:start}
-  #u2026-page .u2026-ctaband .u2026-btn{width:100%;max-width:340px}
+  #u2026-page .u2026-band .u2026-h2{font-size:clamp(26px,4vw,36px)}
 }
 @media (max-width:1000px){
   /* the description column only restates height/width/depth - drop it before
@@ -495,17 +492,18 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
 </section>
 
 <!-- ============================================================ SECTION 3
-     INSTALLATION CTA BANNER — replaces the Services rows / labor-rate
-     columns that used to sit in the SKU table. -->
-<section class="u2026-ctaband" id="installation-cta">
+     INSTALLATION CTA BAND — same dark treatment as the Bulk & Custom band,
+     placed where the labor-rate columns used to sit in the SKU table. -->
+<section class="u2026-band u2026-band--tight" id="installation-cta">
   <div class="u2026-wrap">
-    <div class="u2026-ctaband-inner">
-      <div class="u2026-ctaband-copy">
-        <h2 class="u2026-ctaband-title">Need these racks installed?</h2>
-        <p class="u2026-ctaband-text">Floor planning, place &amp; anchor, rack &amp; stack, seismic drawings and PDU services &mdash; with transparent per-rack labor rates.</p>
+    <div class="u2026-band-inner">
+      <span class="u2026-eyebrow u2026-eyebrow--onDark">Installation</span>
+      <h2 class="u2026-h2">Need these racks installed?</h2>
+      <p class="u2026-band-text">Floor planning, place &amp; anchor, rack &amp; stack, seismic drawings and PDU services &mdash; with transparent per-rack labor rates.</p>
+      <div class="u2026-band-actions">
+        <!-- TO CONFIRM BEFORE PUBLISH: final slug of the installation landing page -->
+        <a class="u2026-btn u2026-btn--primary" href="https://unixsurplus.com/rack-installation-services/">View Rack Installation Services &amp; Pricing</a>
       </div>
-      <!-- TO CONFIRM BEFORE PUBLISH: final slug of the installation landing page -->
-      <a class="u2026-btn u2026-btn--primary" href="https://unixsurplus.com/rack-installation-services/">View Rack Installation Services &amp; Pricing</a>
     </div>
   </div>
 </section>
