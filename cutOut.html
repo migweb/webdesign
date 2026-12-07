@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutOut - Background Remover</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  .checker { background: repeating-conic-gradient(#cbd5e1 0 25%, #f8fafc 0 50%) 0 0 / 22px 22px; }
+</style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+<div class="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,.25),transparent_60%)]"></div>
+
+<main class="relative mx-auto max-w-5xl px-4 py-10">
+  <header class="mb-10 text-center">
+    <p class="mb-3 inline-block rounded-full border border-violet-400/30 bg-violet-500/10 px-4 py-1 text-sm text-violet-300">Private: background removal runs on your device</p>
+    <h1 class="text-4xl font-extrabold tracking-tight sm:text-6xl">Remove backgrounds <span class="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">in one drop</span></h1>
+    <p class="mt-4 text-slate-400">Upload a photo and download a transparent PNG.</p>
+  </header>
+
+  <label id="drop" class="block cursor-pointer rounded-3xl border-2 border-dashed border-slate-700 bg-slate-900/60 p-12 text-center transition hover:border-violet-400 focus-within:border-violet-400">
+    <input id="file" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only">
+    <div class="text-5xl">🖼️</div>
+    <p class="mt-4 text-xl font-semibold">Drop an image here or click to browse</p>
+    <p class="mt-2 text-sm text-slate-400">PNG, JPG or WEBP. You can also paste with Ctrl+V.</p>
+  </label>
+
+  <form id="urlForm" class="mt-5">
+    <label for="url" class="mb-2 block text-center text-sm text-slate-400">or paste an image link</label>
+    <div class="flex flex-col gap-3 sm:flex-row">
+      <input id="url" type="text" inputmode="url" placeholder="https://example.com/photo.jpg" class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 outline-none focus:border-violet-400">
+      <button id="load" class="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-3 font-semibold hover:brightness-110 disabled:opacity-50">Remove background</button>
+    </div>
+    <p class="mt-2 text-center text-xs text-slate-500">If a site blocks direct loading, the link is fetched through the images.weserv.nl proxy.</p>
+  </form>
+
+  <p id="error" role="alert" class="mt-4 hidden rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-red-300"></p>
+
+  <section id="work" class="hidden">
+    <div id="progress" class="mb-5">
+      <div class="mb-2 flex justify-between text-sm text-slate-300"><span id="status">Starting…</span><span id="percent"></span></div>
+      <div class="h-2 overflow-hidden rounded-full bg-slate-800"><div id="bar" class="h-full w-0 bg-gradient-to-r from-violet-500 to-fuchsia-500 transition-all"></div></div>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-2">
+      <figure class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+        <figcaption class="mb-2 text-sm font-medium text-slate-400">Original</figcaption>
+        <img id="before" alt="Original image" class="h-80 w-full object-contain">
+      </figure>
+      <figure class="rounded-2xl border border-slate-800 bg-slate-900 p-3">
+        <figcaption class="mb-2 text-sm font-medium text-slate-400">Result</figcaption>
+        <div id="stage" class="checker mx-auto flex aspect-square w-full max-w-md items-center justify-center overflow-hidden rounded-lg">
+          <canvas id="after" role="img" aria-label="Square image with background removed" class="hidden h-full w-full"></canvas>
+          <div id="spinner" class="h-10 w-10 animate-spin rounded-full border-4 border-violet-500 border-t-transparent"></div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="mt-6 grid gap-5 rounded-2xl border border-slate-800 bg-slate-900 p-4 md:grid-cols-2">
+      <div>
+        <label for="size" class="mb-2 flex justify-between text-sm text-slate-300"><span>Square size</span><span id="sizeText">1080 × 1080 px</span></label>
+        <input id="size" type="range" min="256" max="4096" step="8" value="1080" class="w-full accent-violet-500">
+        <div class="mt-2 flex gap-2 text-sm">
+          <button data-size="512" class="preset rounded-lg border border-slate-700 px-3 py-1 hover:bg-slate-800">512</button>
+          <button data-size="1080" class="preset rounded-lg border border-slate-700 px-3 py-1 hover:bg-slate-800">1080</button>
+          <button data-size="2048" class="preset rounded-lg border border-slate-700 px-3 py-1 hover:bg-slate-800">2048</button>
+        </div>
+      </div>
+      <div>
+        <label for="zoom" class="mb-2 flex justify-between text-sm text-slate-300"><span>Photo size inside square</span><span id="zoomText">100%</span></label>
+        <input id="zoom" type="range" min="20" max="200" value="100" class="w-full accent-violet-500">
+      </div>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-800 bg-slate-900 p-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="mr-1 text-sm text-slate-400">Background</span>
+        <button data-bg="" aria-label="Transparent" class="swatch checker h-8 w-8 rounded-full ring-2 ring-violet-400"></button>
+        <button data-bg="#ffffff" aria-label="White" class="swatch h-8 w-8 rounded-full bg-white"></button>
+        <button data-bg="#000000" aria-label="Black" class="swatch h-8 w-8 rounded-full border border-slate-600 bg-black"></button>
+        <button data-bg="#8b5cf6" aria-label="Violet" class="swatch h-8 w-8 rounded-full bg-violet-500"></button>
+        <button data-bg="#38bdf8" aria-label="Blue" class="swatch h-8 w-8 rounded-full bg-sky-400"></button>
+        <input id="custom" type="color" value="#22c55e" aria-label="Custom color" class="h-8 w-10 cursor-pointer bg-transparent">
+      </div>
+      <div class="flex gap-3">
+        <button id="reset" class="rounded-xl border border-slate-700 px-5 py-2.5 font-medium hover:bg-slate-800">New image</button>
+        <button id="download" disabled class="rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-5 py-2.5 font-semibold hover:brightness-110 disabled:opacity-40">Download PNG</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script type="module">
+const LIB = "https://esm.sh/@imgly/background-removal@1.7.0";
+const $ = id => document.getElementById(id);
+let job = 0, cutout = null, bitmap = null, color = "", name = "image", urls = [];
+
+const makeUrl = blob => { const u = URL.createObjectURL(blob); urls.push(u); return u; };
+const showError = msg => { $("error").textContent = msg; $("error").classList.toggle("hidden", !msg); };
+
+function setProgress(text, pct) {
+  $("status").textContent = text;
+  $("percent").textContent = pct == null ? "" : pct + "%";
+  $("bar").style.width = (pct ?? 100) + "%";
+  $("bar").classList.toggle("animate-pulse", pct == null);
+}
+
+function reset() {
+  job++;
+  urls.forEach(URL.revokeObjectURL); urls = [];
+  cutout = null;
+  bitmap = null;
+  $("file").value = "";
+  $("zoom").value = 100;
+  $("zoomText").textContent = "100%";
+  $("after").classList.add("hidden");
+  $("spinner").classList.remove("hidden");
+  $("progress").classList.remove("hidden");
+  $("download").disabled = true;
+  $("work").classList.add("hidden");
+  $("drop").classList.remove("hidden");
+  $("urlForm").classList.remove("hidden");
+  $("load").disabled = false;
+  $("load").textContent = "Remove background";
+  showError("");
+}
+
+async function process(file) {
+  if (!file) return;
+  reset();
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return showError("Please choose a PNG, JPG or WEBP image.");
+  const id = job;
+  name = (file.name || "image").replace(/\.[^.]+$/, "");
+  $("before").src = makeUrl(file);
+  $("drop").classList.add("hidden");
+  $("urlForm").classList.add("hidden");
+  $("work").classList.remove("hidden");
+  setProgress("Loading AI (the first time takes longer)…");
+
+  try {
+    const { removeBackground } = await import(LIB);
+    const result = await removeBackground(file, {
+      model: "isnet_fp16",
+      output: { format: "image/png" },
+      progress: (key, current, total) => {
+        if (id !== job) return;
+        if (key.startsWith("fetch") && total) setProgress("Downloading AI model…", Math.round(current / total * 100));
+        else setProgress("Removing background…");
+      }
+    });
+    if (id !== job) return;
+    const decoded = await createImageBitmap(result);
+    if (id !== job) return;
+    cutout = result;
+    bitmap = decoded;
+    render();
+    $("after").classList.remove("hidden");
+    $("spinner").classList.add("hidden");
+    $("progress").classList.add("hidden");
+    $("download").disabled = false;
+  } catch (err) {
+    if (id !== job) return;
+    console.error(err);
+    reset();
+    showError("Couldn't remove the background. Check your internet connection, refresh the page and try again. (" + err.message + ")");
+  }
+}
+
+async function fetchImage(link) {
+  const res = await fetch(link, { signal: AbortSignal.timeout(20000) });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  const blob = await res.blob();
+  if (!/^image\/(png|jpeg|webp)$/.test(blob.type)) throw new Error("Not a supported image");
+  return blob;
+}
+
+async function processUrl(text) {
+  reset();
+  let link;
+  try { link = new URL(text.trim()); } catch {}
+  if (!link || !["http:", "https:", "data:"].includes(link.protocol))
+    return showError("Please paste a full image link, starting with https://");
+
+  const id = job;
+  $("load").disabled = true;
+  $("load").textContent = "Loading…";
+  let blob;
+  try {
+    blob = await fetchImage(link.href);
+  } catch {
+    if (id !== job) return;
+    try {
+      if (link.protocol === "data:") throw new Error();
+      blob = await fetchImage("https://images.weserv.nl/?url=" + encodeURIComponent(link.href));
+    } catch {
+      if (id !== job) return;
+      reset();
+      return showError("Couldn't load an image from that link. Use a direct PNG, JPG or WEBP link (right-click the photo, then Copy image address), or download it and upload it.");
+    }
+  }
+  if (id !== job) return;
+  const last = link.protocol === "data:" ? "" : link.pathname.split("/").pop();
+  process(new File([blob], last || "image", { type: blob.type }));
+}
+
+// The canvas is both the preview and the downloaded file
+function render() {
+  const size = Number($("size").value), zoom = $("zoom").value / 100;
+  $("sizeText").textContent = size + " × " + size + " px";
+  $("zoomText").textContent = $("zoom").value + "%";
+  if (!bitmap) return;
+  const canvas = $("after");
+  canvas.width = canvas.height = size;
+  const ctx = canvas.getContext("2d");
+  ctx.imageSmoothingQuality = "high";
+  if (color) { ctx.fillStyle = color; ctx.fillRect(0, 0, size, size); }
+  const scale = Math.min(size / bitmap.width, size / bitmap.height) * zoom;
+  const w = bitmap.width * scale, h = bitmap.height * scale;
+  ctx.drawImage(bitmap, (size - w) / 2, (size - h) / 2, w, h);
+}
+
+function setColor(value, button) {
+  color = value;
+  document.querySelectorAll(".swatch").forEach(s => s.classList.remove("ring-2", "ring-violet-400"));
+  button?.classList.add("ring-2", "ring-violet-400");
+  render();
+}
+
+function download() {
+  $("after").toBlob(blob => {
+    if (!blob) return showError("Couldn't create the file. Try a smaller square size.");
+    const url = URL.createObjectURL(blob);
+    const size = $("size").value;
+    Object.assign(document.createElement("a"), { href: url, download: name + "-" + size + "x" + size + ".png" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }, "image/png");
+}
+
+$("size").oninput = $("zoom").oninput = render;
+document.querySelectorAll(".preset").forEach(b => b.onclick = () => { $("size").value = b.dataset.size; render(); });
+$("file").onchange = e => process(e.target.files[0]);
+$("reset").onclick = () => { $("url").value = ""; reset(); };
+$("urlForm").onsubmit = e => { e.preventDefault(); processUrl($("url").value); };
+$("download").onclick = download;
+document.querySelectorAll(".swatch").forEach(b => b.onclick = () => setColor(b.dataset.bg, b));
+$("custom").oninput = e => setColor(e.target.value);
+
+// Drag and drop anywhere on the page, plus paste
+addEventListener("dragover", e => e.preventDefault());
+addEventListener("drop", e => { e.preventDefault(); process(e.dataTransfer.files[0]); });
+addEventListener("paste", e => {
+  const f = e.clipboardData.files[0];
+  if (f) { e.preventDefault(); return process(f); }
+  const text = e.clipboardData.getData("text").trim();
+  if (/^(https?:\/\/|data:image\/)\S+$/i.test(text)) {
+    e.preventDefault();
+    $("url").value = text;
+    processUrl(text);
+  }
+});
+</script>
+</body>
+</html>
