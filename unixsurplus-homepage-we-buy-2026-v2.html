@@ -301,10 +301,10 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
    queries above (equal specificity, later in source). */
 #u2026-page .u2026-about--under-paths{padding-top:clamp(0px,1.8vw,22px);background:transparent}
 
-#u2026-page .u2026-hotlist{padding:clamp(72px,10vw,160px) 0;background:#fff;border-block:1px solid var(--u2026-line)}
-#u2026-page .u2026-hotlist-head{display:grid;justify-items:center;gap:14px;max-width:760px;margin-inline:auto;text-align:center;margin-bottom:clamp(32px,4vw,56px)}
-#u2026-page .u2026-hotlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-bottom:clamp(26px,3vw,40px)}
-#u2026-page .u2026-hotlist-card{position:relative;display:flex;flex-direction:column;gap:0;border:1px solid var(--u2026-line);border-radius:var(--u2026-radius-lg);background:#fff;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;text-decoration:none}
+#u2026-page .u2026-hotlist{padding:clamp(40px,5vw,72px) 0;background:#fff;border-block:1px solid var(--u2026-line)}
+#u2026-page .u2026-hotlist-head{display:grid;justify-items:center;gap:10px;max-width:760px;margin-inline:auto;text-align:center;margin-bottom:clamp(20px,2.5vw,32px)}
+#u2026-page .u2026-hotlist-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:clamp(16px,2vw,24px)}
+#u2026-page .u2026-hotlist-card{position:relative;display:flex;flex-direction:column;gap:0;border:1px solid var(--u2026-line);border-radius:var(--u2026-radius);background:#fff;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;text-decoration:none}
 #u2026-page .u2026-hotlist-card::before{content:"";position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--u2026-brand),rgba(69,165,220,.35));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
 #u2026-page .u2026-hotlist-card:hover{transform:translateY(-6px);border-color:rgba(69,165,220,.45);box-shadow:var(--u2026-shadow)}
 #u2026-page .u2026-hotlist-card:hover::before{transform:scaleX(1)}
@@ -312,17 +312,19 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
 #u2026-page .u2026-hotlist-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%,rgba(10,18,32,.04) 100%);pointer-events:none}
 #u2026-page .u2026-hotlist-media img{width:100%;height:100%;object-fit:contain;object-position:center;transition:transform .4s ease;filter:grayscale(10%)}
 #u2026-page .u2026-hotlist-card:hover .u2026-hotlist-media img{transform:scale(1.05);filter:grayscale(0%)}
-#u2026-page .u2026-hotlist-body{display:flex;flex:1;flex-direction:column;gap:10px;padding:clamp(18px,2.2vw,24px)}
-#u2026-page .u2026-hotlist-title{font-size:clamp(16px,1.5vw,20px);font-weight:800;letter-spacing:-.02em;color:var(--u2026-ink);line-height:1.3}
-#u2026-page .u2026-hotlist-text{color:var(--u2026-muted);font-size:13.5px;line-height:1.5}
-#u2026-page .u2026-hotlist-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;padding-top:4px;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--u2026-brand)}
-#u2026-page .u2026-hotlist-link::after{content:"\2192";font-size:15px;transition:transform .2s ease}
+#u2026-page .u2026-hotlist-body{display:flex;flex:1;flex-direction:column;gap:clamp(4px,0.5vw,8px);padding:clamp(10px,1.2vw,16px)}
+#u2026-page .u2026-hotlist-title{font-size:clamp(13px,1.2vw,18px);font-weight:800;letter-spacing:-.02em;color:var(--u2026-ink);line-height:1.3}
+#u2026-page .u2026-hotlist-text{color:var(--u2026-muted);font-size:clamp(11px,0.9vw,13px);line-height:1.5}
+#u2026-page .u2026-hotlist-link{margin-top:auto;display:inline-flex;align-items:center;gap:clamp(4px,0.5vw,8px);padding-top:clamp(2px,0.3vw,4px);font-size:clamp(10px,0.8vw,12px);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--u2026-brand)}
+#u2026-page .u2026-hotlist-link::after{content:"\2192";font-size:clamp(12px,1vw,15px);transition:transform .2s ease}
 #u2026-page .u2026-hotlist-card:hover .u2026-hotlist-link::after{transform:translateX(3px)}
-#u2026-page .u2026-hotlist-custom{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:clamp(26px,3vw,40px);text-align:center}
-#u2026-page .u2026-hotlist-custom p{margin:0;font-size:14px;color:var(--u2026-muted)}
-#u2026-page .u2026-hotlist-custom a{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-#u2026-page .u2026-hotlist-custom a::after{content:"\2192";font-size:15px;transition:transform .2s ease}
-#u2026-page .u2026-hotlist-custom a:hover::after{transform:translateX(3px)}
+#u2026-page .u2026-hotlist-custom{position:relative;overflow:hidden;margin-top:clamp(32px,4vw,56px);border-radius:var(--u2026-radius-lg);background:#0a1526;padding:clamp(40px,5vw,72px) clamp(24px,4vw,64px);display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+#u2026-page .u2026-hotlist-custom::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 120% at 50% 110%,rgba(69,165,220,.22) 0%,transparent 70%);pointer-events:none}
+#u2026-page .u2026-hotlist-custom-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#45a5dc}
+#u2026-page .u2026-hotlist-custom-eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:#45a5dc}
+#u2026-page .u2026-hotlist-custom h3{font-size:clamp(22px,2.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#fff;margin:0}
+#u2026-page .u2026-hotlist-custom p{margin:0;font-size:clamp(14px,1vw,16px);color:rgba(255,255,255,.58);max-width:52ch}
+#u2026-page .u2026-hotlist-custom-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:4px}
 
 @media (max-width:1080px){
   #u2026-page .u2026-hotlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -822,8 +824,13 @@ body:has(.u2026-page){margin:0;overflow-x:clip}
     </div>
 
     <div class="u2026-hotlist-custom">
-      <p>Need a different configuration?</p>
-      <a href="#selling-inquiry" class="u2026-btn u2026-btn--primary u2026-btn--sm">Request a Custom Server Quote</a>
+      <span class="u2026-hotlist-custom-eyebrow">Custom Configurations</span>
+      <h3>Don't see exactly what you need?</h3>
+      <p>Our team sources and configures enterprise hardware to your exact specs — memory, storage, networking, and more. Get a quote in 24 hours.</p>
+      <div class="u2026-hotlist-custom-actions">
+        <a href="#selling-inquiry" class="u2026-btn u2026-btn--primary">Request a Custom Quote</a>
+        <a href="https://unixsurplus.com/products/" target="_blank" rel="noopener" class="u2026-btn u2026-btn--ghost">Browse All Inventory</a>
+      </div>
     </div>
   </div>
 </section>
